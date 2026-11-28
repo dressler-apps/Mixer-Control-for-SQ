@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de" class="bilingual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos – Mixer Control for SQ</title>
+<meta name="description" content="Plugin für das Elgato Stream Deck: steuert das digitale Mischpult Allen & Heath SQ übers Netzwerk – Fader, Mutes, Szenen, EQ und Effekte mit Live-Anzeigen.">
+<link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
+<script src="https://dressler-apps.github.io/assets/site.js" defer></script>
+<style>:root{--accent:#1f7fd0}@media (prefers-color-scheme:dark){:root{--accent:#4db0ff;--accent-ink:#06121f}}</style>
+<style>
+.vid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+@media (max-width:860px){.vid{grid-template-columns:1fr}}
+.frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+ol.chapters{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+ol.chapters a{display:block;padding:8px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+ol.chapters li:last-child a{border-bottom:0}
+ol.chapters a:hover{background:var(--soft);color:var(--accent)}
+ol.chapters code{background:none;padding:0;color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ Mixer Control for SQ</small></a>
+  <nav><a href="../"><span data-de>Übersicht</span><span data-en>Overview</span></a><a href="../quickguide/"><span data-de>Quick Guide</span><span data-en>Quick guide</span></a><a href="../anleitung/"><span data-de>Anleitung</span><span data-en>Manual</span></a><a href="../videos/" style="color:var(--accent);font-weight:600"><span data-de>Videos</span><span data-en>Videos</span></a><a href="../#support"><span data-de>Support</span><span data-en>Support</span></a></nav>
+  <button class="lang" type="button">English</button>
+</div></header>
+<main>
+
+  <p class="eyebrow">Videos</p>
+  <h1><span data-de>Zuschauen statt lesen</span><span data-en>Watch instead of read</span></h1>
+  <p class="lead"><span data-de>Einrichtung und Bedienung Schritt für Schritt. Ein Klick auf ein Kapitel springt direkt an die Stelle.</span><span data-en>Setup and use step by step. Click a chapter to jump straight to it.</span></p>
+  
+  <section id="kurs">
+    <h2>▶ <span data-de>Einrichtung – Kurs in 13 Kapiteln</span><span data-en>Configuration – course in 13 chapters</span></h2>
+    <div class="vid">
+      <div class="frame"><iframe id="yt-kurs" src="https://www.youtube-nocookie.com/embed/OArU-4sOG1M?rel=0" title="Configuration – course in 13 chapters"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <ol class="chapters"><li><a href="#" data-v="kurs" data-t="0"><code>0:00</code> 1 · Connect to your console</a></li><li><a href="#" data-v="kurs" data-t="88"><code>1:28</code> 2 · Your first fader key</a></li><li><a href="#" data-v="kurs" data-t="173"><code>2:53</code> 3 · Display fields</a></li><li><a href="#" data-v="kurs" data-t="256"><code>4:16</code> 4 · Select channel</a></li><li><a href="#" data-v="kurs" data-t="324"><code>5:24</code> 5 · Focus mode on a dial</a></li><li><a href="#" data-v="kurs" data-t="396"><code>6:36</code> 6 · Dial Stack</a></li><li><a href="#" data-v="kurs" data-t="451"><code>7:31</code> 7 · Compressor and gate</a></li><li><a href="#" data-v="kurs" data-t="530"><code>8:50</code> 8 · Sends</a></li><li><a href="#" data-v="kurs" data-t="610"><code>10:10</code> 9 · Effects and tap tempo</a></li><li><a href="#" data-v="kurs" data-t="694"><code>11:34</code> 10 · EQ with RTA</a></li><li><a href="#" data-v="kurs" data-t="749"><code>12:29</code> 11 · Templates</a></li><li><a href="#" data-v="kurs" data-t="811"><code>13:31</code> 12 · Build the example page</a></li><li><a href="#" data-v="kurs" data-t="894"><code>14:54</code> 13 · Troubleshooting</a></li></ol>
+    </div>
+    <p class="muted" style="font-size:14px"><span data-de>Videos auf Englisch · </span><span data-en></span><a href="https://youtu.be/OArU-4sOG1M"><span data-de>Auf YouTube öffnen</span><span data-en>Open on YouTube</span></a></p>
+  </section>
+  <section id="bedienung">
+    <h2>▶ <span data-de>Bedienung auf dem Stream Deck +</span><span data-en>Using it on a Stream Deck +</span></h2>
+    <div class="vid">
+      <div class="frame"><iframe id="yt-bedienung" src="https://www.youtube-nocookie.com/embed/JvXnzjL_U4U?rel=0" title="Using it on a Stream Deck +"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <ol class="chapters"><li><a href="#" data-v="bedienung" data-t="0"><code>0:00</code> 1 · Select a channel</a></li><li><a href="#" data-v="bedienung" data-t="25"><code>0:25</code> 2 · Dial Stack</a></li><li><a href="#" data-v="bedienung" data-t="54"><code>0:54</code> 3 · Focus mode on the EQ</a></li><li><a href="#" data-v="bedienung" data-t="79"><code>1:19</code> 4 · Sends</a></li><li><a href="#" data-v="bedienung" data-t="107"><code>1:47</code> 5 · Gain and compressor</a></li><li><a href="#" data-v="bedienung" data-t="129"><code>2:09</code> 6 · Effects</a></li></ol>
+    </div>
+    <p class="muted" style="font-size:14px"><span data-de>Videos auf Englisch · </span><span data-en></span><a href="https://youtu.be/JvXnzjL_U4U"><span data-de>Auf YouTube öffnen</span><span data-en>Open on YouTube</span></a></p>
+  </section>
+  <script>
+  var YT_IDS = {"kurs": "OArU-4sOG1M", "bedienung": "JvXnzjL_U4U"};
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-v]"); if (!a) return; e.preventDefault();
+    var f = document.getElementById("yt-" + a.dataset.v);
+    f.src = "https://www.youtube-nocookie.com/embed/" + YT_IDS[a.dataset.v] + "?rel=0&autoplay=1&start=" + a.dataset.t;
+    f.scrollIntoView({behavior: "smooth", block: "center"});
+  });
+  </script>
+
+</main>
+<footer>Mixer Control for SQ 0.73.9 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“ <span data-de>und</span><span data-en>and</span> „SQ“ <span data-de>sind Marken ihrer Inhaber</span><span data-en>are trademarks of their respective owners</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
+</body>
+</html>

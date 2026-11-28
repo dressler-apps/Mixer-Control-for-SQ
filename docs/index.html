@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mixer Control for SQ – Stream-Deck-Plugin für Allen &amp; Heath SQ</title>
-<meta name="description" content="Stream-Deck-Plugin für Allen & Heath SQ-5/6/7: Fader, Mutes, Szenen, Preamp, Dynamik, EQ und FX mit Live-Anzeigen.">
+<title>Stream-Deck-Plugin für Allen &amp; Heath SQ – Mixer Control for SQ</title>
+<meta name="description" content="Plugin für das Elgato Stream Deck: steuert das digitale Mischpult Allen & Heath SQ übers Netzwerk – Fader, Mutes, Szenen, EQ und Effekte mit Live-Anzeigen.">
 <link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
 <script src="https://dressler-apps.github.io/assets/site.js" defer></script>
 <style>:root{--accent:#1f7fd0}@media (prefers-color-scheme:dark){:root{--accent:#4db0ff;--accent-ink:#06121f}}</style>
+
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ Mixer Control for SQ</small></a>
-  <nav>
-    <a href="#download">Download</a><a href="#quickguide">Quick Guide</a>
-    <a href="#anleitung"><span data-de>Anleitung</span><span data-en>Manual</span></a><a href="#neu"><span data-de>Was ist neu</span><span data-en>What's new</span></a>
-    <a href="#installation"><span data-de>Voraussetzungen</span><span data-en>Requirements</span></a><a href="#support">Support</a>
-  </nav>
+  <nav><a href="" style="color:var(--accent);font-weight:600"><span data-de>Übersicht</span><span data-en>Overview</span></a><a href="quickguide/"><span data-de>Quick Guide</span><span data-en>Quick guide</span></a><a href="anleitung/"><span data-de>Anleitung</span><span data-en>Manual</span></a><a href="videos/"><span data-de>Videos</span><span data-en>Videos</span></a><a href="#support"><span data-de>Support</span><span data-en>Support</span></a></nav>
   <button class="lang" type="button">English</button>
 </div></header>
 <main>
+
   <div class="hero">
     <div>
       <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.73.9</p>
       <h1>Mixer Control for SQ</h1>
-      <p class="lead"><span data-de>Das Allen &amp; Heath SQ direkt vom Stream Deck steuern – übers Netzwerk, ohne Zusatzsoftware: Fader, Mutes, Szenen, Preamp, Gate, Kompressor, EQ und FX, mit Live-Pegeln, Kanalnamen und Kanalfarben vom Pult.</span><span data-en>Control your Allen &amp; Heath SQ from Stream Deck over the network, no extra software: faders, mutes, scenes, preamp, gate, compressor, EQ and FX, with live meters, channel names and colours read from the console.</span></p>
+      <p class="lead"><span data-de>Plugin für das Elgato Stream Deck, mit dem du das digitale Mischpult Allen &amp; Heath SQ übers Netzwerk steuerst – ohne Zusatzsoftware: Fader, Mutes, Szenen, Preamp, Gate, Kompressor, EQ und Effekte, mit Live-Pegeln, Kanalnamen und Kanalfarben vom Pult.</span><span data-en>Elgato Stream Deck plugin to control the Allen &amp; Heath SQ digital mixer over the network – no extra software: faders, mutes, scenes, preamp, gate, compressor, EQ and effects, with live meters, channel names and colours read from the console.</span></p>
       <div id="download">
         <a class="btn" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/releases/latest/download/Mixer-Control-for-SQ.streamDeckPlugin">⬇ <span data-de>Plugin herunterladen</span><span data-en>Download plugin</span></a>
         <a class="btn ghost" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/releases/latest/download/Mixer-Control-for-SQ-Paket.zip"><span data-de>Komplettpaket (ZIP)</span><span data-en>Full package (ZIP)</span></a>
@@ -37,22 +35,22 @@
 
   <section><div class="grid"><div class="card"><h3><span data-de>Fader, Pan und Sends</span><span data-en>Faders, pan and sends</span></h3><p class="muted" style="margin:0"><span data-de>Mit Live-Pegelanzeige und Kanalfarben vom Pult.</span><span data-en>With live meters and channel colours from the console.</span></p></div><div class="card"><h3><span data-de>Mutes mit Rückmeldung</span><span data-en>Mutes with feedback</span></h3><p class="muted" style="margin:0"><span data-de>Kanäle, DCAs und Mute-Gruppen – der Status steht auf der Taste.</span><span data-en>Channels, DCAs and mute groups – status shown on the key.</span></p></div><div class="card"><h3><span data-de>Szenen</span><span data-en>Scenes</span></h3><p class="muted" style="margin:0"><span data-de>Abrufen, Listen durchschalten; die Szenennamen kommen vom Pult.</span><span data-en>Recall and step through lists; scene names come from the console.</span></p></div><div class="card"><h3><span data-de>Preamp, Dynamik, EQ</span><span data-en>Preamp, dynamics, EQ</span></h3><p class="muted" style="margin:0"><span data-de>Gain, Trim, 48V, Gate, Kompressor, HPF und 4-Band-PEQ mit Kurve und RTA.</span><span data-en>Gain, trim, 48V, gate, compressor, HPF and 4-band PEQ with curve and RTA.</span></p></div><div class="card"><h3><span data-de>Stream Deck + Regler</span><span data-en>Stream Deck + dials</span></h3><p class="muted" style="margin:0"><span data-de>Fokusmodus: mehrere Parameter eines Kanals auf einem Regler.</span><span data-en>Focus mode: several parameters of a channel on one dial.</span></p></div><div class="card"><h3><span data-de>FX, Tap Tempo, Player</span><span data-en>FX, tap tempo, player</span></h3><p class="muted" style="margin:0"><span data-de>FX-Parameter, SoftKeys und der USB-Player des SQ.</span><span data-en>FX parameters, SoftKeys and the SQ's USB player.</span></p></div></div></section>
 
-  <section id="quickguide">
-    <h2>Quick Guide</h2>
-    <ol class="steps"><li><b><span data-de>Installieren</span><span data-en>Install</span></b><span data-de><code>Mixer-Control-for-SQ.streamDeckPlugin</code> herunterladen und doppelklicken – die Stream-Deck-App installiert das Plugin.</span><span data-en>Download <code>Mixer-Control-for-SQ.streamDeckPlugin</code> and double-click it – the Stream Deck app installs the plugin.</span></li><li><b><span data-de>Aktion auf eine Taste ziehen</span><span data-en>Drag an action onto a key</span></b><span data-de>In den Einstellungen der Aktion ganz unten <b>Globale Einstellungen</b> aufklappen.</span><span data-en>In the action's settings, scroll down and open <b>Global settings</b>.</span></li><li><b><span data-de>Pult verbinden</span><span data-en>Connect the console</span></b><span data-de>IP-Adresse des SQ eintragen (am Pult: <i>Utility → Network</i>) oder „Netzwerk durchsuchen“, MIDI-Kanal prüfen, <b>Verbindung testen</b>.</span><span data-en>Enter the SQ's IP address (on the console: <i>Utility → Network</i>) or use “Search network”, check the MIDI channel, press <b>Test connection</b>.</span></li><li><b><span data-de>Fader Law angleichen</span><span data-en>Match the fader law</span></b><span data-de>Bei Pegel-Tasten die <b>Fader Law</b> wie am SQ einstellen (<i>Utility → General → MIDI</i>).</span><span data-en>On level keys, set the <b>Fader Law</b> to match the SQ (<i>Utility → General → MIDI</i>).</span></li><li><b><span data-de>Sprache</span><span data-en>Language</span></b><span data-de>Das Plugin startet auf Englisch – Deutsch unter <i>Global settings → Language</i>.</span><span data-en>The plugin starts in English – German is available under <i>Global settings → Language</i>.</span></li></ol>
-    <h3><span data-de>Kurzanleitung (6 Seiten)</span><span data-en>Quick guide (6 pages)</span></h3>
-    <div class="gallery" data-de><a href="img/quickguide/Kurzanleitung-DE-1.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-1.jpg" alt="Kurzanleitung Seite 1"></a><a href="img/quickguide/Kurzanleitung-DE-2.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-2.jpg" alt="Kurzanleitung Seite 2"></a><a href="img/quickguide/Kurzanleitung-DE-3.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-3.jpg" alt="Kurzanleitung Seite 3"></a><a href="img/quickguide/Kurzanleitung-DE-4.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-4.jpg" alt="Kurzanleitung Seite 4"></a><a href="img/quickguide/Kurzanleitung-DE-5.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-5.jpg" alt="Kurzanleitung Seite 5"></a><a href="img/quickguide/Kurzanleitung-DE-6.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-6.jpg" alt="Kurzanleitung Seite 6"></a></div>
-    <div class="gallery" data-en><a href="img/quickguide/Quick-Guide-EN-1.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-1.jpg" alt="Quick guide page 1"></a><a href="img/quickguide/Quick-Guide-EN-2.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-2.jpg" alt="Quick guide page 2"></a><a href="img/quickguide/Quick-Guide-EN-3.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-3.jpg" alt="Quick guide page 3"></a><a href="img/quickguide/Quick-Guide-EN-4.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-4.jpg" alt="Quick guide page 4"></a><a href="img/quickguide/Quick-Guide-EN-5.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-5.jpg" alt="Quick guide page 5"></a><a href="img/quickguide/Quick-Guide-EN-6.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-6.jpg" alt="Quick guide page 6"></a></div>
+  <section>
+    <h2><span data-de>Loslegen</span><span data-en>Get started</span></h2>
+    <div class="grid">
+      <a class="card" href="quickguide/"><h3>⚡ Quick Guide</h3><p class="muted" style="margin:0"><span data-de>In 5 Schritten verbunden, dazu die Kurzanleitung auf 6 Seiten.</span><span data-en>Connected in 5 steps, plus the 6-page quick guide.</span></p></a>
+      <a class="card" href="anleitung/"><h3>📖 <span data-de>Anleitung</span><span data-en>Manual</span></h3><p class="muted" style="margin:0"><span data-de>Jede Aktion im Detail, mit Kapitel-Navigation – auch als PDF.</span><span data-en>Every action in detail, with chapter navigation – also as PDF.</span></p></a>
+      <a class="card" href="videos/"><h3>▶ Videos</h3><p class="muted" style="margin:0"><span data-de>Einrichtung und Bedienung zum Zuschauen, mit Kapiteln.</span><span data-en>Setup and use to watch, with chapters.</span></p></a>
+    </div>
   </section>
 
-  <section id="anleitung">
-    <h2><span data-de>Anleitung</span><span data-en>Manual</span></h2>
-    <p><span data-de>Die komplette Anleitung steckt auch im Plugin: in den Einstellungen jeder Aktion ganz oben <b>Hilfe / Anleitung</b> aufklappen – sie springt direkt zum passenden Abschnitt.</span><span data-en>The full manual is also built into the plugin: open <b>Help / manual</b> at the top of any action's settings – it jumps to the matching section.</span></p>
-    <a class="btn" href="files/Mixer-Control-for-SQ-Bedienungsanleitung-DE.pdf">Bedienungsanleitung (PDF, DE)</a>
-    <a class="btn" href="files/Mixer-Control-for-SQ-Manual-EN.pdf">Manual (PDF, EN)</a>
-    <a class="btn ghost" href="files/Mixer-Control-for-SQ-Kurzanleitung-DE.pdf">Kurzanleitung (PDF)</a>
-    <a class="btn ghost" href="files/Mixer-Control-for-SQ-Quick-Guide-EN.pdf">Quick Guide (PDF)</a>
-    <h3><span data-de>Galerie</span><span data-en>Gallery</span></h3>
+  <section id="videos-kurz">
+    <h2>Videos</h2>
+    <div class="grid"><a class="card" href="videos/#kurs"><img loading="lazy" style="width:100%;border-radius:8px;display:block" src="https://i.ytimg.com/vi/OArU-4sOG1M/hqdefault.jpg" alt=""><h3 style="margin:10px 0 2px">▶ <span data-de>Einrichtung – Kurs in 13 Kapiteln</span><span data-en>Configuration – course in 13 chapters</span></h3><span class="muted">13 <span data-de>Kapitel</span><span data-en>chapters</span></span></a><a class="card" href="videos/#bedienung"><img loading="lazy" style="width:100%;border-radius:8px;display:block" src="https://i.ytimg.com/vi/JvXnzjL_U4U/hqdefault.jpg" alt=""><h3 style="margin:10px 0 2px">▶ <span data-de>Bedienung auf dem Stream Deck +</span><span data-en>Using it on a Stream Deck +</span></h3><span class="muted">6 <span data-de>Kapitel</span><span data-en>chapters</span></span></a></div>
+  </section>
+
+  <section>
+    <h2><span data-de>Galerie</span><span data-en>Gallery</span></h2>
     <div class="gallery"><img loading="lazy" src="img/galerie/01-overview.jpg" alt=""><img loading="lazy" src="img/galerie/02-focus-dials.jpg" alt=""><img loading="lazy" src="img/galerie/03-eq-rta.jpg" alt=""><img loading="lazy" src="img/galerie/04-preamp-dynamics.jpg" alt=""><img loading="lazy" src="img/galerie/05-sends-fx.jpg" alt=""><img loading="lazy" src="img/galerie/06-player-scenes.jpg" alt=""><img loading="lazy" src="img/galerie/07-neo-info-bar.jpg" alt=""><img loading="lazy" src="img/galerie/08-configure.jpg" alt=""></div>
   </section>
 
@@ -85,16 +83,18 @@
       <div class="card"><p class="muted" style="margin:0"><span data-de>Inoffizielles Plugin, nicht von Allen &amp; Heath. Es spricht nur mit dem Pult im lokalen Netz und sendet nichts ins Internet. Live-Daten (Szenennamen, FX, Pegel) nutzen das undokumentierte Pult-Protokoll und lassen sich abschalten. Ohne Gewähr – jede Belegung vor dem Live-Einsatz testen.</span><span data-en>Unofficial plugin, not affiliated with Allen &amp; Heath. It only talks to the console in your local network and sends nothing to the internet. Live data (scene names, FX, levels) uses the console's undocumented protocol and can be switched off. No warranty – test every assignment before live use.</span></p></div>
     </div>
   </section>
+
   <section id="support">
     <h2>Support</h2>
     <p class="lead" style="font-size:16px"><span data-de>Fragen, Fehler oder Ideen? Alles läuft über GitHub – Antworten bleiben für alle sichtbar.</span><span data-en>Questions, bugs or ideas? Everything goes through GitHub – answers stay visible for everyone.</span></p>
     <div class="grid">
-      <a class="card" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/discussions/new?category=q-a"><h3>❓ <span data-de>Frage stellen</span><span data-en>Ask a question</span></h3><p class="muted" style="margin:0"><span data-de>Zur Einrichtung oder Bedienung.</span><span data-en>About setup or use.</span> <a href="https://github.com/dressler-apps/Mixer-Control-for-SQ/discussions"><span data-de>Bisherige Fragen</span><span data-en>Previous questions</span></a></p></a>
+      <a class="card" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/discussions/new?category=q-a"><h3>❓ <span data-de>Frage stellen</span><span data-en>Ask a question</span></h3><p class="muted" style="margin:0"><span data-de>Zur Einrichtung oder Bedienung.</span><span data-en>About setup or use.</span></p></a>
       <a class="card" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/issues/new?template=1-bug.yml"><h3>🐞 <span data-de>Fehler melden</span><span data-en>Report a bug</span></h3><p class="muted" style="margin:0"><span data-de>Mit Plugin-Version, Stream Deck und Pult-Firmware.</span><span data-en>With plugin version, Stream Deck model and console firmware.</span></p></a>
       <a class="card" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/issues/new?template=2-feature.yml"><h3>💡 <span data-de>Wunsch äußern</span><span data-en>Request a feature</span></h3><p class="muted" style="margin:0"><span data-de>Eine Idee für eine neue Funktion.</span><span data-en>An idea for a new feature.</span></p></a>
     </div>
-    <p class="muted" style="font-size:14px"><span data-de>Zum Schreiben brauchst du ein kostenloses GitHub-Konto. Bitte keine privaten Daten (Passwörter, IP-Adressen) mitschicken – alles ist öffentlich lesbar.</span><span data-en>Writing requires a free GitHub account. Please do not include private data (passwords, IP addresses) – everything is public.</span></p>
+    <p class="muted" style="font-size:14px"><span data-de>Zum Schreiben brauchst du ein kostenloses GitHub-Konto. Bitte keine privaten Daten (Passwörter, IP-Adressen) mitschicken – alles ist öffentlich lesbar.</span><span data-en>Writing requires a free GitHub account. Please do not include private data (passwords, IP addresses) – everything is public.</span> <a href="https://github.com/dressler-apps/Mixer-Control-for-SQ/discussions"><span data-de>Bisherige Fragen ansehen</span><span data-en>Browse previous questions</span></a></p>
   </section>
+
 </main>
 <footer>Mixer Control for SQ 0.73.9 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“ <span data-de>und</span><span data-en>and</span> „SQ“ <span data-de>sind Marken ihrer Inhaber</span><span data-en>are trademarks of their respective owners</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
 </body>

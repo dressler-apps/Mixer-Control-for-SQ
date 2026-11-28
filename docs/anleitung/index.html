@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="de" class="bilingual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung – Mixer Control for SQ</title>
+<meta name="description" content="Plugin für das Elgato Stream Deck: steuert das digitale Mischpult Allen & Heath SQ übers Netzwerk – Fader, Mutes, Szenen, EQ und Effekte mit Live-Anzeigen.">
+<link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
+<script src="https://dressler-apps.github.io/assets/site.js" defer></script>
+<style>:root{--accent:#1f7fd0}@media (prefers-color-scheme:dark){:root{--accent:#4db0ff;--accent-ink:#06121f}}</style>
+<style>
+.doc{display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:start}
+.doc aside{position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto;font-size:14.5px;padding-right:6px}
+.doc aside a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px}
+.doc aside a:hover{background:var(--soft);color:var(--accent)}
+.doc aside .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:860px){.doc{grid-template-columns:1fr}.doc aside{position:static;max-height:none}}
+.manual{min-width:0}
+.manual h2{scroll-margin-top:72px}
+.manual{&{--bg:#fff;--fg:#1d2330;--mut:#5b6475;--acc:#0a6cff;--line:#dfe3ea;--soft:#f4f6fa;--code:#eef1f6;--g:10,108,255}
+@media (prefers-color-scheme:dark){&{--bg:#121722;--fg:#e6e9f0;--mut:#9aa3b5;--acc:#6aa5ff;--line:#2d3342;--soft:#1b2130;--code:#262c3a}}
+*{box-sizing:border-box}
+h2{--g:10,108,255;margin:42px 0 12px;padding:10px 14px;font-size:22px;border-radius:10px;border-left:7px solid rgb(var(--g));background:linear-gradient(90deg,rgba(var(--g),.20),rgba(var(--g),.03) 70%)}
+h3{margin:24px 0 4px;font-size:17px;padding-left:10px;border-left:4px solid rgba(var(--g,10,108,255),.7)}
+[id$="-start"]{--g:10,108,255}
+[id$="-mute"]{--g:229,57,53}
+[id$="-scene"]{--g:142,36,170}
+[id$="-softkey"]{--g:251,140,0}
+[id$="-fader"]{--g:67,160,71}
+[id$="-fx"]{--g:216,27,96}
+[id$="-preamp"]{--g:255,160,0}
+[id$="-dynamics"]{--g:30,136,229}
+[id$="-tempo"]{--g:0,172,193}
+[id$="-player"]{--g:0,151,167}
+[id$="-info"]{--g:57,73,171}
+[id$="-dial"]{--g:171,71,188}
+[id$="-fields"]{--g:46,125,50}
+[id$="-look"]{--g:233,30,99}
+[id$="-limits"]{--g:120,144,156}
+[id$="-trouble"]{--g:239,108,0}
+[id$="-legal"]{--g:96,125,139}
+h2 ~ p, h2 ~ ul{--g:inherit}
+p,li{margin:6px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;font-size:15px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:7px 11px;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:rgba(10,108,255,.12)}
+tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:rgba(127,127,127,.06)}
+code,kbd{background:var(--code);border-radius:4px;padding:1px 5px;font-size:.92em}
+.note{border-left:5px solid var(--acc);background:linear-gradient(90deg,rgba(10,108,255,.12),transparent);padding:10px 16px;margin:14px 0;border-radius:0 10px 10px 0}
+.warn{border-left-color:#e08a00;background:linear-gradient(90deg,rgba(224,138,0,.15),transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.steps div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--soft)}
+.steps b{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:#ff8a00;color:#1a1000;margin-right:8px}
+.steps h4{margin:0 0 4px;font-size:15px;display:flex;align-items:center}
+.steps p{margin:0;font-size:14px;color:var(--mut)}
+.ver{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 12px;color:var(--mut);font-size:13px}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+@media print{h2{break-after:avoid}table,.note,.steps div{break-inside:avoid}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ Mixer Control for SQ</small></a>
+  <nav><a href="../"><span data-de>Übersicht</span><span data-en>Overview</span></a><a href="../quickguide/"><span data-de>Quick Guide</span><span data-en>Quick guide</span></a><a href="../anleitung/" style="color:var(--accent);font-weight:600"><span data-de>Anleitung</span><span data-en>Manual</span></a><a href="../videos/"><span data-de>Videos</span><span data-en>Videos</span></a><a href="../#support"><span data-de>Support</span><span data-en>Support</span></a></nav>
+  <button class="lang" type="button">English</button>
+</div></header>
+<main>
+
+  <p class="eyebrow"><span data-de>Anleitung</span><span data-en>Manual</span> · Version 0.73.9</p>
+  <h1><span data-de>Bedienungsanleitung</span><span data-en>Manual</span></h1>
+  <p class="lead"><span data-de>Dieselbe Anleitung steckt im Plugin (Einstellungen einer Aktion → Hilfe / Anleitung).</span><span data-en>The same manual is built into the plugin (action settings → Help / manual).</span></p>
+  <div class="doc">
+    <aside>
+      <div data-de><a href="#de-start">Schnellstart</a><a href="#de-mute">Mute</a><a href="#de-scene">Szene</a><a href="#de-softkey">SoftKey</a><a href="#de-fader">Fader / Pegel / Pan</a><a href="#de-fx">FX-Parameter</a><a href="#de-preamp">Kanal-Vorverstärker</a><a href="#de-dynamics">Kanal-Dynamik</a><a href="#de-tempo">Tap Tempo</a><a href="#de-player">Player (USB)</a><a href="#de-info">Info (Neo-Infobar)</a><a href="#de-dial">Stream Deck + Drehregler</a><a href="#de-fields">Textfelder &amp; Signalpegel</a><a href="#de-look">Darstellung</a><a href="#de-templates">Vorlagen</a><a href="#de-select">Ausgewählter Kanal</a><a href="#de-limits">Was nicht möglich ist</a><a href="#de-trouble">Fehlersuche</a><a href="#de-legal">Rechtliche Hinweise &amp; Datenschutz</a></div><div data-en><a href="#en-start">Quick start</a><a href="#en-mute">Mute</a><a href="#en-scene">Scene</a><a href="#en-softkey">SoftKey</a><a href="#en-fader">Fader / Level / Pan</a><a href="#en-fx">FX parameter</a><a href="#en-preamp">Channel preamp</a><a href="#en-dynamics">Channel dynamics</a><a href="#en-tempo">Tap Tempo</a><a href="#en-player">Player (USB)</a><a href="#en-info">Info (Neo infobar)</a><a href="#en-dial">Stream Deck + dials</a><a href="#en-fields">Text fields &amp; signal level</a><a href="#en-look">Appearance</a><a href="#en-templates">Templates</a><a href="#en-select">Selected channel</a><a href="#en-limits">What is not possible</a><a href="#en-trouble">Troubleshooting</a><a href="#en-legal">Legal notes &amp; privacy</a></div>
+      <div class="pdf"><a href="../files/Mixer-Control-for-SQ-Bedienungsanleitung-DE.pdf" data-de>⬇ Als PDF</a><a href="../files/Mixer-Control-for-SQ-Manual-EN.pdf" data-en>⬇ As PDF</a>
+      <a href="../videos/">▶ Videos</a></div>
+    </aside>
+    <div class="manual"><div data-de>
+<p class="ver">Bedienungsanleitung · Plugin-Version 0.73.9 · inoffizielles Stream-Deck-Plugin für das Allen &amp; Heath SQ</p>
+<div class="note warn"><b>Inoffiziell.</b> Dieses Plugin stammt nicht von Allen &amp; Heath und wird von Allen &amp; Heath weder unterstützt noch empfohlen. „Allen &amp; Heath“ und „SQ“ sind Marken ihrer Inhaber und werden nur genannt, um die Kompatibilität zu beschreiben.</div>
+
+<div class="steps"><div><h4><b>1</b>Verbinden</h4><p>IP des Pults eintragen (Globale Einstellungen) – die Statuszeile zeigt <i>verbunden</i>.</p></div><div><h4><b>2</b>Aktion ziehen</h4><p>Fader, Mute, Szene, Vorverstärker, Dynamik … auf eine Taste oder einen Regler ziehen.</p></div><div><h4><b>3</b>Wählen und ansehen</h4><p>Kanal und Funktion wählen; die vier Textfelder zeigen, was du brauchst.</p></div></div>
+
+
+<h2 id="de-start">1. Schnellstart</h2>
+<ol>
+<li><code>com.sqcontrol.mixer.streamDeckPlugin</code> installieren (Doppelklick). Benötigt Stream-Deck-Software 7.6 oder neuer.</li>
+<li>Eine beliebige Aktion auf eine Taste ziehen. In den Einstellungen nach unten scrollen und <b>Globale Einstellungen (gelten für alle Tasten)</b> öffnen.</li>
+<li>Mit <b>Im Netzwerk suchen</b> das Pult automatisch finden und die Adresse anklicken, oder die <b>SQ-IP-Adresse</b> eintragen (am Pult: <i>Utility → Network</i>) und den <b>MIDI-Kanal</b> (muss zu <i>Utility → General → MIDI</i> passen, Standard 1). Stream Deck und SQ müssen im selben Netzwerk sein.</li>
+<li><b>Verbindung testen</b> drücken. Es sollte „Verbunden“ erscheinen. Die Zeile <b>Verbindungsstatus</b> darunter zeigt live, ob MIDI und die Live-Daten verbunden sind.</li>
+<li>Das <b>Fader Law</b> (unter <i>Globale Einstellungen</i>, einmal für alle Tasten) steht auf Linear Taper, der Werkseinstellung des Pults. Nur ändern, wenn du <i>Utility → General → MIDI → NRPN Fader Law</i> am Pult umgestellt hast.</li>
+</ol>
+<p><b>Beschriftung:</b> Der <i>Titel</i>, den du in der Stream-Deck-App einträgst, dient als Beschriftung der Taste (leer lassen = Standardname: Kanalname vom Pult, „Play/Pause“ …). <b>Automatik (neu in 0.58):</b> Stehen alle vier Textfelder auf <i>Automatisch</i>, zeigen Tasten und Regler von selbst mehr – Fader-Taste: Pegel und Pan in einer Zeile plus Kompressor-Reduktion; Fader-Regler (Eingang): Name, Pegel, Pan-Poti, Gain-Poti; Regler Kanal-Dynamik: Hauptwert und verwandte Potis (z. B. Threshold, Gain, Ratio); Regler Vorverstärker: Gain, Trim-Poti und Schalterstatus (48V, Pad, Phase). Auf solchen Reglern schaltet Drücken die Zeile um (Regler-Fokus), langes Drücken schaltet Mute. <i>Automatik → Kompakt (wie bisher)</i> im Bereich <i>Anzeigefelder</i> stellt die frühere Darstellung wieder her. <b>Einfach / Erweitert:</b> Die Einstellungsseite besteht aus farbigen Karten (<b>Funktion</b>, <b>Aussehen</b>, <b>Globale Einstellungen</b>); der Schalter <b>Einfach | Erweitert</b> ganz oben zeigt das Wesentliche (Ziel, Bedienung, die vier Textfelder, Farben) oder alles (auch Balkenform, Logo und Bild, Rampe, Dreifachtipp, Roh-Adressen). Diese Anleitung ist im Plugin eingebaut: ganz unten in den Einstellungen jeder Aktion <b>Hilfe: so funktioniert's</b> aufklappen. Ohne eigene Beschriftung zeigen Tasten den <b>Kanalnamen vom Pult</b> (Eingänge, FX-Returns, Aux, Matrizen, Mute-Gruppen), wenn die Live-Daten verbunden sind; der Name folgt Änderungen am Pult. Ein <b>gelber Punkt</b> auf einer Taste bedeutet: keine Verbindung zum SQ. „IP eintragen“ heißt: noch keine IP-Adresse eingetragen. Die Sprache des Plugins ist standardmäßig Englisch; Deutsch wählst du unter <i>Globale Einstellungen → Sprache</i>.</p>
+<div class="note">Es werden zwei Verbindungen genutzt: <b>MIDI über TCP (Port 51325)</b> für die gesamte Steuerung und das <b>native Netzwerkprotokoll des Pults (Port 51326)</b> für Live-Rückmeldungen (Szenenwechsel und -namen, FX-Parameter, Signalpegel). Ist Port 51326 nicht erreichbar, läuft alles andere weiter. Das SQ erlaubt nur <b>eine</b> MIDI-Verbindung gleichzeitig – andere MIDI-Programme beenden, wenn der Test fehlschlägt.</div>
+
+<h2 id="de-mute">2. Mute</h2>
+<p>Schaltet einen Eingang, eine Gruppe, einen FX-Return, LR, Aux, FX-Send, eine Matrix, DCA oder Mute-Gruppe stumm, aktiv oder wechselt um. Die Taste zeigt den Live-Zustand (MUTE / ON; bei Mute-Gruppen ON = aktiv / OFF).</p>
+<table><tr><th>Einstellung</th><th>Bedeutung</th></tr>
+<tr><td>Typ / Kanal</td><td>Was stummgeschaltet wird: erst den Typ, dann den Kanal aus einer <b>Liste mit den Namen vom Pult</b> („3 – Vocals“; ohne Namen „Ip 3“).</td></tr>
+<tr><td>Modus</td><td>Umschalten, nur muten, nur aktivieren.</td></tr>
+<tr><td>Farben</td><td>Eigene Farben für „aktiv“ und „stumm“.</td></tr></table>
+
+<h2 id="de-scene">3. Szene</h2>
+<p>Ruft eine Szene am Pult ab.</p>
+<ul>
+<li><b>Eine Szene:</b> Szenennummer (1–300) eintragen.</li>
+<li><b>Liste:</b> bei jedem Druck weiterschalten – <code>1,2,3</code>, Bereiche <code>1-4,8</code> oder Folgen <code>1-2-1</code>. Reihenfolge: im Kreis, hin und zurück, rückwärts. Am Ende: stehen bleiben oder von vorn.</li>
+<li><b>Vor / zurück:</b> relative Schritte von der zuletzt bekannten Szene.</li>
+</ul>
+<p>Szenennamen werden automatisch vom Pult gelesen (natives Protokoll, Port 51326); ohne diese Verbindung wird nur die Nummer angezeigt. Am Pult gewechselte Szenen zeigt die Taste an.</p>
+
+<h2 id="de-softkey">4. SoftKey</h2>
+<p>Drückt einen der 16 SoftKeys. Das SQ-5 hat 8 Tasten am Pult; SoftKeys 9–16 haben keine Taste, lassen sich aber in SQ MixPad belegen und funktionieren per MIDI. Optional merkt sich die Taste einen An/Aus-Zustand (ein <b>lokaler</b> Merker – das SQ meldet SoftKey-Zustände nicht).</p>
+<div class="note warn">Ein SoftKey führt aus, was ihm am Pult zugewiesen ist. Die Belegung vor dem Live-Einsatz prüfen.</div>
+
+<h2 id="de-fader">5. Fader / Pegel / Pan</h2>
+<p>Ändert Pegel (Eingang → LR, Sends auf Aux / FX / Matrix, Gruppen- und FX-Return-Sends, Master, DCA) oder Pan / Balance. Zuerst das <b>Ziel</b> wählen, dann den <b>Kanal</b> aus der Liste (mit Namen vom Pult); „Eingang → Aux“ und ähnliche brauchen zusätzlich das <b>Ziel</b> (Aux / FX / Matrix) aus einer Liste.</p>
+<h3>Bedienung</h3>
+<ul>
+<li><b>Gesten:</b> Tippen = lauter, Doppeltippen = leiser (um den eingestellten Schritt in dB; Pan in %), langer Druck = <b>Mute umschalten</b> (Standard), aus (−∞), 0&nbsp;dB, Pan-Mitte, eine fortlaufende <b>Rampe</b> beim Halten oder nichts (Sends haben kein Mute). Optional Dreifachtipp (der Doppeltipp reagiert dann etwas später).</li>
+<li><b>Fester Schritt:</b> jeder Druck ändert den Wert um einen festen Betrag, z. B. <code>+3</code> oder <code>-3</code>.</li>
+<li><b>Start aus −∞</b> (Gruppe <i>Erweitert</i>, zusammen mit Rampe und Dreifachtipp): aus −∞ springt der erste Druck auf diesen Pegel (Standard −40 dB), danach geht es in relativen Schritten.</li>
+<li><b>Fader Law</b> (Globale Einstellungen) muss zum Pult passen (Linear Taper = Werkseinstellung, oder Audio Taper).</li>
+</ul>
+<h3>Anzeige</h3>
+<ul>
+<li><b>Balken zeigt:</b> <i>Signalpegel (Meter)</i> (Standard) – der Balken ist der Live-Pegel und ein weißer Strich markiert die Faderstellung – oder <i>Fader-Stellung</i>. Das Meter gilt für Eingänge 1–48, den Main LR, Aux 1–10, FX-Sends 1–4, Matrizen 1–3 und FX-Returns 1–4 (zeigen den Pegel des zugehörigen FX-Sends); andere Ziele (Gruppen, DCA) zeigen die Faderstellung.</li>
+<li><b>Balkenform</b> (nur bei Meter): <b>LED-Kette</b> (Standard; grün → orange ab etwa −20 dB → rot ab etwa −6 dB) oder durchgehend.</li>
+<li><b>Balken:</b> senkrecht von unten nach oben (Standard), waagerecht oder <b>kein Balken</b>.</li>
+</ul>
+
+<h2 id="de-fx">6. FX-Parameter</h2>
+<p>Ändert Effektparameter der acht FX-Slots live und zeigt den Wert. <b>FX-Slot</b> (1–8) und <b>FX-Parameter</b> wählen.</p>
+<ul>
+<li>Taste: Tippen = Schritt hoch, Doppeltippen = Schritt runter; Schalter wechseln mit Tippen die Stellung.</li>
+<li>Regler: Drehen = ändern, gedrückt drehen = grober Schritt; Schalter: rechts = zweite, links = erste Stellung.</li>
+<li><b>Schritt:</b> in % des Parameterbereichs. Delay-Zeiten gehen standardmäßig 1&nbsp;ms je Raste (10&nbsp;ms gedrückt oder je Tastendruck).</li>
+</ul>
+<div class="note warn">Das Plugin kann nicht erkennen, welcher Effekt in einem Slot geladen ist. Die Parameterliste gilt nur, wenn der Slot diesen Effekt wirklich trägt (getestet: Hall SMR Live, Chorus, Stereo Tap Delay, ADT Doubler, Multiband-Kompressor, Subharmonic). Braucht die native Verbindung (Port 51326).</div>
+
+<h3>FX-Fokus (mehrere Parameter auf einem Regler)</h3><p>In der Aktion <i>FX-Parameter</i> beim Regler <b>Drücken</b> auf <b>Zeile wechseln</b> stellen. In den Textfeldern die Art <b>FX-Parameter</b> wählen und je Feld Slot und Parameter einstellen. Drücken springt zur nächsten Zeile, Drehen ändert die markierte; nach einigen Sekunden kehrt der Fokus zum Hauptparameter zurück.</p>
+<h2 id="de-preamp">6b. Kanal-Vorverstärker</h2>
+<p>Steuert den Vorverstärker eines Eingangs live (natives Protokoll, Port 51326): <b>Kanal</b> (aus der Liste mit Namen vom Pult) und <b>Funktion</b> wählen.</p>
+<ul>
+<li><b>Gain</b> (5–60&nbsp;dB) und <b>Trim</b> (±24&nbsp;dB): Taste: Tippen = Schritt hoch, Doppeltippen = Schritt runter; Regler: Drehen (gedrückt drehen = grober Schritt). Das Feld <b>Schritt</b> bestimmt die Größe in dB.</li>
+<li><b>Polarität</b> und <b>Pad</b>: Tippen schaltet um (Regler: Drücken). Der Pad-Zustand ist erst nach der ersten Änderung bekannt; bis dahin zeigt die Taste „–“.</li>
+<li><b>48V Phantomspeisung:</b> schaltet nur ein <b>langes Drücken</b> (0,6&nbsp;s); kurzes Tippen tut nichts. Ist der Zustand unbekannt, wird zuerst AUS gesendet. Vor dem Einschalten sicherstellen, dass keine Bändchenmikrofone angeschlossen sind.</li>
+</ul><p><b>Nur MIDI:</b> Bei „Live-Daten: Aus“ oder gesperrter Firmware werden nur MIDI-Funktionen angeboten: Optionen, die Live-Daten brauchen (Signalpegel/Meter, Kanal-Parameter, Poti-Anzeige, direkter Player und Tempo vom Pult lesen, „Balken zeigt Signalpegel“), verschwinden aus den Listen, und die Aktionen Preamp, Dynamik und FX-Parameter zeigen statt der Einstellungen einen Hinweis. Mute, Fader, Pan, Szenen, SoftKeys und Tap Tempo funktionieren wie gewohnt.</p><p><b>Firmware-Prüfung:</b> Standardmäßig nutzt das Plugin das interne Protokoll nur mit der genau getesteten Firmware (SQ5, 1.6.3 und 1.6.4). Bei einer anderen Version derselben Reihe (z. B. 1.6.1 oder 1.6.5) weist die Statuszeile darauf hin; unter <i>Globale Einstellungen → Firmware-Prüfung</i> lassen sich alle 1.6.x auf eigenes Risiko erlauben. Andere Reihen (1.5, 1.7 …) bleiben immer gesperrt.</p><p><b>Player-Prüfung:</b> Vor jedem Player-Befehl prüft das Plugin den Zustand des Players: Wiedergabebefehle gehen nur, wenn das Pult einen ausgewählten Titel meldet (USB-Stick steckt) und keine Aufnahme läuft; eine Aufnahme startet nicht während der Wiedergabe; Stop geht immer. Sonst zeigt die Taste das Warnsymbol, der Grund steht im Log.</p><p><b>Sicherheit (Firmware-Sperre):</b> Das interne Netzwerkprotokoll des Pults ist undokumentiert und sehr empfindlich; ein falsches Byte kann das Pult in einen Zustand bringen, der nur mit Werksreset lösbar ist, und der Handshake kann sich zwischen Firmware-Versionen ändern. Das Plugin nutzt es deshalb <b>nur bei getesteter Firmware (SQ 1.6.x)</b>: Die Firmware-Version wird schon im ersten Schritt des Handshakes geprüft. Bei jeder anderen Firmware verzichtet das Plugin ganz auf das interne Protokoll (keine Live-Daten, keine Meter, keine Namen, kein Preamp, keine Dynamik, kein PEQ, kein FX, kein Player) und arbeitet <b>nur mit MIDI</b>; die Einstellungen zeigen einen Hinweis. Mute, Fader, Pan, Szenen und SoftKeys (MIDI) sind nicht betroffen.</p><ul><p><b>Log:</b> Unter „Log“ in den globalen Einstellungen schreibt „Ausführlich“ zusätzlich Tasten, Regler und die an das Pult gesendeten Befehle ins Plugin-Protokoll (Ordner <code>logs/</code> im Plugin-Ordner). Bei Problemen einschalten und die Datei <code>com.sqcontrol.mixer.0.log</code> schicken.</p>
+<li>Die Taste zeigt die Kanalfarbe vom Pult wie die anderen Tasten. Änderungen am Pult oder in MixPad erscheinen live.</li>
+</ul>
+<h2 id="de-dynamics">6c. Kanal-Dynamik</h2>
+<p>Steuert Gate und Kompressor eines Eingangs live (natives Protokoll, Port 51326): <b>Kanal</b> und <b>Funktion</b> wählen – Gate An/Aus, Gate-Threshold, Gate-Depth, Kompressor An/Aus, Kompressor-Threshold, Kompressor-Gain, <b>Kompressor-Ratio</b> (1:1 … ∞, eine Stufe je Tippen), <b>Attack</b> (0,03–300&nbsp;ms) und <b>Release</b> (50&nbsp;ms–2&nbsp;s) (Schritt in % der Zeit), <b>Gate-Sidechain-Filter</b> (An/Aus und Frequenz 20&nbsp;Hz–5&nbsp;kHz), <b>Soft Knee</b>, <b>Detektor RMS/Peak</b>, Hochpass (HPF) An/Aus und HPF-Frequenz (Schritt in % der Frequenz, 20&nbsp;Hz–2&nbsp;kHz), PEQ An/Aus sowie je PEQ-Band (LF, LM, HM, HF) Gain (±15&nbsp;dB) und Frequenz (Schritt in % der Frequenz).</p>
+<ul>
+<li>Taste: An/Aus-Funktionen schalten mit Tippen; Werte: Tippen = Schritt hoch, Doppeltippen = Schritt runter (<b>Schritt</b> in dB).</li>
+<li><b>Pegel- und Reduktionsanzeige:</b> Beim Einstellen von <b>Threshold</b>, <b>Depth</b> (Gate) oder <b>Gain</b> (Kompressor) zeigen Taste und Regler zwei senkrechte Meter wie in MixPad: links die Gain Reduction (0 oben, wächst nach unten, rot), rechts den Eingangspegel als LED-Kette mit einem Strich bei der Threshold; die Reduktion steht zusätzlich als Text („GR −3.5“, orange, solange sie regelt). Die Werte „Eingang: Pegel“, „Gate: Reduktion“ und „Kompressor: Reduktion“ gibt es auch als Kanal-Parameter in Textfeldern und Infobar-Seiten. Sie brauchen Live-Daten (im Nur-MIDI-Modus nicht verfügbar). <b>Langes Drücken</b> der Taste (Regler: Drücken oder Antippen) schaltet Gate bzw. Kompressor an/aus. <b>Threshold-Markierung:</b> Ein weißer Strich markiert 0&nbsp;dB (Nennpegel, etwa 70&nbsp;% der LED-Kette), die Threshold steht als farbiger Strich (Kompressor gelb, Gate cyan). Während du die Threshold änderst (auch über eine Fokus-Zeile „Comp“/„Gate“ auf jedem Regler, dann am senkrechten LED-Balken) wird der Strich dicker, und der Wert steht 1,5&nbsp;Sekunden lang in dB daneben.</li>
+<li>Regler: Drehen = ändern (gedrückt drehen = grober Schritt); An/Aus: Drücken schaltet, Drehen rechts = An, links = Aus.</li>
+<li>Der Filtertyp des Gate-Sidechains (HPF/BPF/LPF), die Sidechain-Quelle und die PEQ-Form (Glocke/Shelf) gibt es noch nicht. Die Taste zeigt die Kanalfarbe vom Pult.</li>
+</ul>
+<h3>PEQ (Equalizer)</h3><p>Kanal-Dynamik bietet je Band (LF, LM, HM, HF) Gain, Frequenz und <b>Q</b>. Die Funktion <b>PEQ: Kurve</b> zeigt die EQ-Kurve des Kanals, das gewählte Band ist hervorgehoben. Regler: Drehen = Wert ändern, Drücken <b>oder kurzes Antippen des Displays</b> = nächster Wert (auch im Dial Stack; langes Antippen = nächstes Band) (Gain → Frequenz → Q → nächstes Band; nach HF kommt der <b>HPF</b>: Frequenz, dann An/Aus; die Einstellung „EQ-Kurve: Q“ kann Q überspringen), gedrückt drehen = Band wählen. Taste: Tippen / Doppeltippen = Wert hoch / runter, lang = nächster Wert. Jedes Textfeld kann außerdem ein kleines Bild der <b>EQ-Kurve</b> zeigen. <b>RTA:</b> bei der Funktion <b>PEQ: Kurve</b> zeigt die Einstellung <i>RTA (Spektrum)</i> den Echtzeit-Analysator des Pults als 31 Terzband-Säulen (20&nbsp;Hz–20&nbsp;kHz) hinter der Kurve, auf Taste und Regler, etwa zehnmal pro Sekunde aktualisiert (Mittelwert). Das Plugin stellt die RTA-Quelle des Pults automatisch auf den Kanal der EQ-Ansicht (derselbe Befehl wie in MixPad), du siehst also immer das Spektrum des Kanals, den du bearbeitest; die RTA-Einstellung am Pult folgt mit. Standardmäßig aus; braucht Live-Daten.</p>
+<h2 id="de-tempo">7. Tap Tempo</h2>
+<p>Sendet Tap-Tempo-SoftKey-Drücke in festem Tempo (BPM oder ms) oder misst dein eigenes Mittippen auf der Taste. Am Pult muss der SoftKey auf <i>Global Tap Tempo</i> liegen.</p>
+<p><b>Tempo vom Pult lesen:</b> FX-Slot (1–8) und <i>Delay links/rechts</i> wählen; die Taste zeigt dann die Delay-Zeit des Stereo Tap Delay in diesem Slot als Tempo (BPM oder ms, live, auch wenn du am Pult tippst). Der Slot muss ein Stereo Tap Delay tragen, das dem Tempo folgt. Braucht die native Verbindung.</p>
+
+<h2 id="de-player">8. Player (USB)</h2>
+<p><b>Standard (ohne Einrichtung):</b> Eine neue Player-Taste steuert den Stereo-Player <i>direkt</i> über die Live-Verbindung: Tippen = Play/Pause, Doppeltippen = nächster Titel, langer Druck = Stop. Weitere Funktionen (zurück, Aufnahme, Aufnahme stoppen, Stereo ⇄ Multitrack) lassen sich je Geste wählen. Der Weg über SoftKeys (unten) ist optional: mit <i>Mehr Optionen anzeigen</i> erscheinen die SoftKey-Nummern.</p>
+<p>Steuert den SQ-Drive-Player über SoftKeys: Play/Pause, Weiter, Zurück, Stop – jeweils mit kurzem, langem und doppeltem Druck. Am Pult die SoftKeys unter <i>Setup → Surface → Soft Controls</i> auf „Stereo Play“-Funktionen legen und dieselben SoftKey-Nummern auf der Player-Seite eintragen. Fehlen Nummern oder Verbindung, zeigt die Taste das Warnsymbol.</p>
+<p><b>Direkte Steuerung (ohne SoftKey):</b> unter „Steuerung über“ <i>Stereo-Player / Recorder</i> oder <i>Multitrack-Player / Recorder</i> wählen. Die Tasten bieten dann zusätzlich <i>Aufnahme starten</i> und <i>Aufnahme stoppen</i> und arbeiten über die Live-Verbindung (Port 51326), wie SQ MixPad (Utility → SQ Drive). Mit <i>Folgt der Umschalt-Taste</i> schaltet eine Taste mit der Funktion <i>USB-Modus</i> alle solchen Tasten zwischen Stereo und Multitrack um; die Tasten zeigen das aktuelle Ziel (nach einem Plugin-Neustart: Stereo). Bei Stereo als Ziel zeigt die Taste „PLAY“, solange das Pult abspielt, und „REC“, solange es aufnimmt (das meldet das Pult nur während Wiedergabe bzw. Aufnahme; Pause und Multitrack werden nicht gemeldet).</p>
+
+<h2 id="de-info">9. Info (Neo-Infobar)</h2>
+<p>Für die Infobar des Stream Deck Neo: bis zu 5 Seiten (Verbindung, Pegel, Pan, Signalpegel als LED-Kette, Mute, letzte Szene). Die Seiten wechseln automatisch oder per Berühren; optional zwei Anzeigen nebeneinander (getrennt für Seite 1+2 und 3+4). Seiten mit Typ „Aus“ werden übersprungen. Der Seitentyp <b>Kanal-Parameter</b> zeigt Gain, Trim, Polarität, Pad, 48V, Gate, Kompressor oder HPF eines Eingangs. <b>Standard-Dauer aller Seiten</b> ist die Standardzeit; jede Seite hat direkt unter ihrem Typ ein eigenes Feld <b>Anzeigedauer Seite n</b> in Sekunden (z.&nbsp;B. Seite 1: 10&nbsp;s, Seite 2: 5&nbsp;s). Bei zwei Anzeigen nebeneinander zählt die Dauer der ersten (linken) Seite des Paares; ist dort keine gesetzt, die der zweiten.</p>
+
+<h2 id="de-dial">10. Stream Deck + Drehregler</h2>
+<p><b>Fader / Pegel / Pan</b>, <b>Szene</b> und <b>FX-Parameter</b> lassen sich auch auf einen Drehregler legen.</p>
+<table><tr><th>Aktion</th><th>Drehen</th><th>Gedrückt drehen</th><th>Drücken / lang drücken / Display antippen</th></tr>
+<tr><td>Fader</td><td>Pegel oder Pan, Schritt 1&nbsp;dB (Pan 5&nbsp;%)</td><td>grober Schritt (5&nbsp;dB / 20&nbsp;%)</td><td>Drücken = Mute, langes Drücken = 0&nbsp;dB (Pan-Mitte), Antippen des Displays = Mute (Standard; einstellbar: Mute, 0&nbsp;dB, aus, nichts, <b>Zeile wechseln</b>)</td></tr>
+<tr><td>Szene</td><td>vorwählen (Liste oder ± Schritt)</td><td>–</td><td>Drücken oder Antippen ruft ab; Vorwahl verfällt nach 8&nbsp;s</td></tr>
+<tr><td>FX-Parameter</td><td>Wert ändern</td><td>grober Schritt</td><td>Schalter wechseln</td></tr></table>
+<p><b>Regler-Fokus (Stream Deck +):</b> <i>Drücken</i> auf <b>Zeile wechseln</b> stellen (Fader und Kanal-Dynamik). Der Fokus ruht immer auf der <b>Hauptfunktion</b> der Aktion (dem Ziel des Faders bzw. der unter <i>Funktion</i> gewählten Funktion). Drücken schaltet zur nächsten einstellbaren Zeile des Displays weiter (Pegel, Pan oder Mini-Level eines Ziels, Kanal-Parameter, Poti), Drehen ändert die markierte Zeile, langes Drücken schaltet ihr Mute. Nach <i>Fokus zurück nach</i> Sekunden (Standard 8) springt der Fokus zur Hauptfunktion zurück.</p>
+<p>Die Einstellungsseite zeigt nur, was zum Gerät passt: beim Regler die Gruppe „Drehregler“ (Verhalten) und die Regler-Zeilen in „Anzeigefelder“, bei der Taste die Textfelder der Taste. Mehrere Aktionen können sich einen Regler teilen (Dial Stack).</p>
+
+<h2 id="de-fields">11. Textfelder &amp; Signalpegel</h2>
+<p>In der Gruppe <b>Texte</b> haben Tasten bis zu vier Textfelder (oben, Mitte, Mitte 2, unten), Regler vier Zeilen. Den Kanal eines Feldes „Pegel / Mute eines Ziels“ wählst du aus einer Liste mit den Namen vom Pult. Jedes Feld kann zeigen:</p>
+<table><tr><th>Art</th><th>Zeigt</th></tr>
+<tr><td>Automatisch</td><td>die Standarddarstellung der Aktion</td></tr>
+<tr><td>Eigener Text</td><td>beliebigen eigenen Text</td></tr>
+<tr><td>Live-Wert</td><td>den Wert, den die Aktion anzeigt (Pegel, Mute, Szene …)</td></tr>
+<tr><td>Beschriftung / Verbindung / IP / Szene</td><td>Name der Aktion, Verbindungszustand, IP des Pults, aktuelle Szene – wählbar als Nummer + Name, nur Nummer oder nur Name</td></tr>
+<tr><td>Pegel eines Ziels / Mute eines Ziels</td><td>ein beliebiges anderes Ziel, je Feld gewählt</td></tr>
+<tr><td>Kanal-Parameter</td><td>Gain, Trim, Polarität, Pad, 48V, Gate, Kompressor oder HPF eines Eingangs (z.&nbsp;B. „Gain 28 dB“, „HPF ON“); Funktion und Eingang je Feld wählbar</td></tr>
+<tr><td>Mini-Level (Balken: Pegel, Reduktion)</td><td>zeigt statt Text einen kleinen Balken: Eingangs- oder LR-Pegel als LED-Kette, ebenso der Pegel eines Ziels (LR, Eingang, Aux, FX-Send, Matrix – Ziel und Kanal wählen), Gain Reduction von Gate oder Kompressor als roter Balken, der von links wächst (Kürzel mit zwei Buchstaben, z.&nbsp;B. „IN“, „GR“). Auf den Pegel-LED-Ketten zeigt ein <b>weißer Strich die Fader-Stellung</b> (auf der Skala der LEDs: Fader 0&nbsp;dB = Nennpegel, etwa bei 70&nbsp;% der Kette; kein Strich, solange die Stellung unbekannt ist oder bei Reduktionsbalken). Braucht Live-Daten. Die Poti-Liste bietet nur Werte an, die zu einem Knopf passen; Pegel und Reduktion gibt es nur hier (und als Zahl unter „Kanal-Parameter“). Die Listen in den Einstellungen sind gruppiert (Vorverstärker, Gate, Kompressor, Hochpass, PEQ, Pegel).</td></tr>
+<tr><td>Beschriftung (optional)</td><td>bei Poti, Mini-Level, Kanal-Parameter, Pegel, Mute und Pan: eine eigene Kurzbeschriftung (bis 10 Zeichen) statt der automatischen (GA, CR, Pultname). Leer = automatisch. Felder, die zur gewählten Feldart gehören, stehen eingerückt.</td></tr>
+<tr><td>Poti (Kanal-Parameter, Pan)</td><td>zeigt den Wert als kleinen Drehknopf mit Bogen statt als Text (Kürzel mit bis zu vier Buchstaben, z.&nbsp;B. „GA“, „PAN“). Links vom Kürzel steht der Wert als kleine Zahl <b>ohne Einheit, höchstens 3 Ziffern</b> („-24“, „0.15“, „150“, „1.2k“; Zeiten in ms, Frequenzen in Hz, „k“ = tausend). Alle Potis einer Anzeige stehen in einer Spalte untereinander. Beim Ändern eines Werts erscheint die Zahl 1,5&nbsp;Sekunden lang größer auf dunkler Unterlage. Auf schmalen Tasten wird die Zeile etwas verkleinert, passt es dann noch nicht, entfällt die Zahl. Die Funktion „Pan (Eingang)“ zeigt das Pan eines Eingangs. Schalter bleiben Text</td></tr>
+<tr><td>Signalpegel (Meter)</td><td>Live-Pegel eines Eingangs (1–48), des Main LR, von Aux 1–10, FX-Send 1–4 oder Matrix 1–3</td></tr></table>
+<div class="note warn"><b>Der Signalpegel ist ungefähr.</b> Die Werte stammen aus dem nicht dokumentierten Meter-Datenstrom des Pults und sind nicht kalibriert: Die dB-Angaben sind Schätzungen und können von SQ MixPad abweichen. FX-Returns 5–8 und Gruppen werden noch nicht unterstützt (das Textfeld zeigt dann „Meter n/a“). Eingänge zeigen den Pegel <i>vor</i> dem Fader, der Main LR <i>nach</i> dem Fader; Aux und FX-Sends folgen ihrem Send-Pegel, Matrizen messen <i>vor</i> dem Matrix-Fader.</div>
+
+<h2 id="de-look">12. Darstellung</h2>
+<ul>
+<li><b>Anzeige</b> (nur Tasten): farbige Taste mit Text, Balkengrafik (Beschriftung oben) oder eigenes Icon mit dem Wert als Titel. Auf Reglern gibt es diese Auswahl nicht; dort bestimmt <b>Balken</b> (waagerecht, senkrecht, keiner), wie der Wert gezeigt wird.</li>
+<li><b>Farbe vom Pult</b> (Standard bei Fader und Mute): Die am Pult gesetzte Kanalfarbe wird zum Hintergrund (Kanäle ohne eigene Farbe nehmen die Standardfarbe ihres Typs: Eingang grün, Gruppe blau, Aux cyan, FX-Return / Matrix magenta, DCA rot, LR gelb). Die Schrift ist je nach Helligkeit <b>automatisch schwarz oder weiß</b>; ein stummer Kanal wird abgedunkelt. Alternativ dient die Pultfarbe als Balken- bzw. Tastenfarbe, oder sie ist aus. Sends übernehmen die Farbe des sendenden Kanals.</li>
+<li><b>Farben:</b> Balken, Schrift, Live-Wert, ein / aus – jede Aktion hat je Typ sinnvolle Standardfarben.</li>
+<li><b>Logo / Bild:</b> ein globales Logo für alle Tasten oder eine Datei je Taste (PNG/JPG/SVG, max. 250&nbsp;KB), eingepasst oder Vollbild mit Zoom. Das Bild wird in den Einstellungen gespeichert.</li>
+<li><b>Hintergrundfarbe</b> von Tasten und Reglern.</li>
+<li><b>Gedrückt drehen:</b> statt des groben Schritts kann der Regler einen <b>zweiten Wert</b> desselben Kanals ändern (Einstellung <i>Gedrückt drehen</i>, z.&nbsp;B. Drehen = Gain, gedrückt drehen = Trim; beim Fader auch das Pan des Ziels). Gibt es bei Fader-, Kanal-Dynamik- und Vorverstärker-Reglern.</li>
+<li><b>Display antippen schaltet durch die Zeilen:</b> bei einem Regler mit <i>Drücken = Zeile wechseln</i> setzt jedes <b>kurze Antippen des Displays</b> den Fokus auf die nächste Zeile (wie Drücken) – auch im <b>Dial Stack</b> der App, wo die App das Drücken zum Wechseln des Stapels behält. Das <b>lange Antippen</b> (Display halten) macht, was das Antippen vorher tat: Mute bzw. Pre/Post beim Send; <b>Regler gedrückt halten</b> schaltet die Zeile stumm (Send: −∞).</li>
+<li><b>Sends eines Kanals:</b> in den Reglerfeldern die Zeilenart <i>Send eines Kanals (Aux, FX-Send)</i> wählen, dann das <i>Send-Ziel</i> (Aux 1–12 oder FX-Send 1–4) und den Eingang (auch ★ Ausgewählter Kanal). Vier solche Zeilen ergeben vier Sends eines Kanals; mit <i>Drücken = Zeile wechseln</i> springt das Drücken zum nächsten Send, Drehen ändert ihn, <b>Halten</b> setzt ihn auf −∞ und wieder auf den vorigen Wert. <b>Display antippen</b> schaltet den Send im Fokus zwischen <b>Pre</b> und <b>Post</b> Fader um (Aux-Sends; die Zeile zeigt PRE/POST). Fertige Starter-Vorlagen: <i>Sends: Aux 1–4</i>, <i>Aux 5–8</i>, <i>FX 1–4</i>. Braucht MIDI (Pegel).</li>
+</ul>
+
+<h2 id="de-templates">12b. Vorlagen</h2>
+<p>Eine konfigurierte Taste oder einen Regler als <b>Vorlage</b> speichern und später auf andere Tasten laden. Die Karte <b>Vorlagen</b> steht in den Einstellungen jeder Aktion ganz unten (über der Hilfe).</p>
+<ul>
+<li><b>Speichern:</b> Namen eintippen und <i>Speichern</i> drücken. Alle Einstellungen der Taste (Funktion, Anzeigefelder, Farben …) werden gemerkt. Gleicher Name ersetzt die Vorlage.</li>
+<li><b>Laden:</b> Vorlage wählen und <i>Laden</i> drücken. Angezeigt werden nur Vorlagen derselben <b>Aktion</b> (eine Fader-Vorlage erscheint nicht bei Kanal-Dynamik). <i>Kanal/Ziel dieser Taste behalten</i> (Standard an) macht die Vorlage zu einem reinen Stil: Kanal, Ziel und Titel der Taste bleiben, alles andere kommt aus der Vorlage. Ohne Haken wird auch der Kanal übernommen.</li>
+<li><b>Umbenennen / Löschen:</b> Vorlage wählen, neuen Namen eintippen, <i>Umbenennen</i> drücken; <i>Löschen</i> fragt zweimal.</li>
+<li><b>Starter-Vorlagen:</b> in der Liste gibt es die Gruppe <i>Vom Plugin</i> mit fertigen Vorlagen für die Aktion (Kanalzug, Kompressor, Gate, EQ mit RTA, Vorverstärker, FX). Sie legen sich über die Einstellungen der Taste (Kanal, Farben und Ansicht bleiben) und übernehmen den Kanal der Taste; sie lassen sich nicht ändern oder löschen – laden, anpassen, unter eigenem Namen speichern.</li>
+<li><b>Logo / Bild:</b> wird nur mitgespeichert, wenn <i>Logo/Bild mitspeichern</i> angehakt ist (Erweitert).</li>
+<li><b>Sichern und übertragen (Erweitert):</b> <i>Alle exportieren</i> schreibt alle Vorlagen aller Aktionen als Text ins Feld; kopieren, auf einem anderen Rechner ins Feld einfügen und <i>Importieren</i> drücken. Vorlagen mit gleichem Namen werden ersetzt.</li>
+</ul>
+<p>Die Vorlagen liegen in den globalen Einstellungen und gelten für alle Tasten und Geräte; zusätzlich legt das Plugin eine Kopie in der Datei <code>vorlagen.json</code> in seinem Ordner an und holt sie von dort zurück, falls die App sie verloren hat (z.&nbsp;B. nach einer Neuinstallation). Die Aktionsliste der Stream-Deck-App (links) kann keine eigenen Einträge aufnehmen – sie kommt aus dem Manifest des Plugins –, deshalb werden Vorlagen in den Einstellungen einer Taste geladen.</p>
+
+<h2 id="de-select">12c. Ausgewählter Kanal</h2>
+<p>Statt je Kanal eine Taste einzurichten, gibt es <b>einen Satz Tasten und Regler</b>, der einem gewählten Kanal folgt – wie „Kanal auswählen“ am Pult.</p>
+<ul>
+<li><b>Aktion „Kanal wählen“</b> (Taste oder Regler): <i>Diesen Kanal auswählen</i> macht den Kanal zum ausgewählten (die Taste zeigt Name, Gain-Poti, Pan-Poti, Fader-Pegel und rechts den Signalpegel in der Pultfarbe – beim gewählten Kanal <b>blinkt der Name</b> in Rot (oder einer zum Hintergrund passenden Farbe) und ein „★“ steht vor dem Pegel, der Hintergrund bleibt die Pultfarbe (Einstellung <i>Markierung</i> = dauerhaft statt blinken); <b>Tippen</b> wählt, <b>Halten</b> schaltet Mute des Kanals; mit der Einstellung <i>Anzeige</i> = nur Name und Auswahl bleibt die Taste schlicht); <i>Nächster</i> / <i>Vorheriger Kanal</i> schalten durch die Kanäle; auf einem Regler dreht man durch die Kanäle.</li>
+<li><b>Folgen:</b> in jeder Kanalliste steht als erster Eintrag <b>★ Ausgewählter Kanal</b> (Fader, Kanal-Dynamik, Vorverstärker, Mute sowie die Kanalfelder der Textfelder und Fokus-Zeilen). Alles, was darauf steht, schaltet sofort um. Die Wahl bleibt über Neustarts erhalten.</li>
+<li><b>Beispiel:</b> oben drei, vier „Kanal wählen“-Tasten (MacStudio, USB …), darunter EQ, Kompressor und Gate auf Reglern mit ★ Ausgewählter Kanal: Kanal antippen, die Regler steuern diesen Kanal.</li>
+<li>Gewählt werden können nur Eingänge (1–48).</li>
+</ul>
+<h2 id="de-limits">13. Was nicht möglich ist</h2>
+<ul>
+<li>Preamp, Gate, Kompressor, HPF, PEQ, FX-Parameter und der Player gehören nicht zum MIDI-Protokoll des SQ; das Plugin nutzt dafür das interne Protokoll des Pults, nur bei getesteter Firmware (siehe „Sicherheit“).</li>
+<li>FX-Parameter gehen nur über das native Protokoll, das Allen &amp; Heath nicht dokumentiert hat; es wurde durch Beobachten von SQ MixPad an einem SQ5 erarbeitet und kann sich mit Firmware-Updates ändern. Steuern (Mute, Fader, SoftKeys) läuft immer über MIDI.</li>
+<li>Das Pult meldet keine SoftKey-Zustände.</li>
+<li>Zum SQ ist nur eine MIDI-Verbindung gleichzeitig möglich.</li>
+</ul>
+<div class="note"><b>Alles wurde für ein SQ-5 mit Stream Deck Neo und Stream Deck + entwickelt;</b> Rückmeldungen aus der Praxis sind willkommen.</div>
+
+<h2 id="de-trouble">14. Fehlersuche</h2>
+<table><tr><th>Symptom</th><th>Prüfen</th></tr>
+<tr><td>Gelber Punkt / „IP eintragen“</td><td><i>Im Netzwerk suchen</i> drücken oder die SQ-IP unter Globale Einstellungen eintragen und Verbindung testen. Gleiches Netzwerk? Ein anderer MIDI-Client verbunden? Der Test meldet, wenn das Pult die Verbindung beendet, weil ein anderes MIDI-Programm die einzige MIDI-Verbindung belegt.</td></tr>
+<tr><td>Fader-Schritte stimmen nicht</td><td>Fader Law (Globale Einstellungen) muss <i>Utility → General → MIDI → NRPN Fader Law</i> entsprechen.</td></tr>
+<tr><td>Szenennamen / FX / Meter leer</td><td>Native Verbindung (Port 51326) nicht verbunden – das Testergebnis meldet „Live-Daten nicht verbunden“.</td></tr>
+<tr><td>Meter-Balken zeigt stattdessen den Fader</td><td>Das Ziel muss ein Eingang, der Main LR, ein Aux, ein FX-Send oder eine Matrix sein, und „Balken zeigt“ muss auf <i>Signalpegel</i> stehen.</td></tr>
+<tr><td>Logo wird nicht angezeigt</td><td>Datei zu groß (max. 250&nbsp;KB) oder nicht unterstützter Typ.</td></tr>
+<tr><td>Sonstiges</td><td>Das Plugin-Log liegt unter <code>~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.sqcontrol.mixer.sdPlugin/logs/</code>.</td></tr></table>
+<h2 id="de-legal">15. Rechtliche Hinweise &amp; Datenschutz</h2>
+<ul>
+<li><b>Inoffiziell.</b> Nicht von Allen &amp; Heath hergestellt, empfohlen oder unterstützt. „Allen &amp; Heath“ und „SQ“ sind Marken ihres Inhabers und dienen nur der Angabe der Kompatibilität. Es sind keine Software, Firmware oder Logos von Allen &amp; Heath enthalten.</li>
+<li><b>Die MIDI-Steuerung</b> folgt dem öffentlich verfügbaren <i>SQ MIDI Protocol</i> (Issue 5).</li>
+<li><b>Live-Daten</b> (Szenennamen, FX-Parameter, Signalpegel) nutzen das nicht dokumentierte Netzwerkprotokoll des Pults. Es wurde durch Beobachten des Datenverkehrs zwischen SQ MixPad und dem eigenen SQ5 erarbeitet und kann sich mit jedem Firmware-Update ändern. Es lässt sich abschalten: <i>Globale Einstellungen → Live-Daten → Aus</i> – das Plugin nutzt dann nur MIDI. Die vom Pult gemeldete Firmware-Version steht nach „Verbindung testen“ im Ergebnis.</li>
+<li><b>Keine Gewähr.</b> Das Plugin wird „wie besehen“ ohne Haftung bereitgestellt. Jede Belegung vor dem Live-Einsatz testen – ein falscher SoftKey, eine falsche Szene oder ein Faderzug kann eine laufende Veranstaltung beeinflussen.</li>
+<li><b>Datenschutz.</b> Das Plugin spricht nur mit dem Pult in deinem lokalen Netzwerk (die eingetragene IP-Adresse). Es sendet nichts ins Internet, hat keine Statistik und kein Konto. IP-Adresse, Einstellungen und Logos speichert die Stream-Deck-Software lokal.</li>
+</ul></div><div data-en>
+<p class="ver">Manual · plugin version 0.73.9 · unofficial Stream Deck plugin for the Allen &amp; Heath SQ</p>
+<div class="note warn"><b>Unofficial.</b> This plugin is not made, endorsed or supported by Allen &amp; Heath. “Allen &amp; Heath” and “SQ” are trademarks of their respective owner and are used only to describe compatibility.</div>
+
+<div class="steps"><div><h4><b>1</b>Connect</h4><p>Enter the console IP (Global settings) – the status line shows <i>connected</i>.</p></div><div><h4><b>2</b>Drag an action</h4><p>Fader, Mute, Scene, Preamp, Dynamics … onto a key or dial.</p></div><div><h4><b>3</b>Choose and look</h4><p>Pick channel and function; the four text fields show what you need.</p></div></div>
+
+
+<h2 id="en-start">1. Quick start</h2>
+<ol>
+<li>Install <code>com.sqcontrol.mixer.streamDeckPlugin</code> (double-click). Requires Stream Deck software 7.6 or newer.</li>
+<li>Drag any action onto a key. In its settings, scroll down and open <b>Global settings (apply to all keys)</b>.</li>
+<li>Press <b>Search network</b> to find the console automatically and click its address, or enter the <b>SQ IP address</b> (on the console: <i>Utility → Network</i>) and the <b>MIDI channel</b> (must match <i>Utility → General → MIDI</i>, default 1). The Stream Deck must be in the same network as the SQ.</li>
+<li>Press <b>Test connection</b>. You should see “Connected”. The line <b>Connection status</b> below shows live whether MIDI and the live data are connected.</li>
+<li><b>Fader Law</b> (under <i>Global settings</i>, once for all keys) is Linear Taper by default, the console’s factory setting. Only change it if you changed <i>Utility → General → MIDI → NRPN Fader Law</i> on the console.</li>
+</ol>
+<p><b>Label:</b> the <i>Title</i> you type into the Stream Deck app is used as the key label (leave it empty to get the default name back: the channel name from the console, “Play/Pause” …). <b>Automatic (new in 0.58):</b> with all four text fields on <i>Automatic</i> keys and dials show more by themselves – fader key: level and pan in one line plus the compressor reduction; fader dial (input): name, level, pan knob, gain knob; channel dynamics dial: main value plus related knobs (e.g. threshold, gain, ratio); preamp dial: gain, trim knob and switch status (48V, Pad, polarity). On such dials pushing switches the row (focus dial); a long push toggles the mute. <i>Automatic → Compact (as before)</i> in the <i>Display fields</i> card restores the old look. <b>Simple / Advanced:</b> the settings page is built from coloured cards (<b>Function</b>, <b>Appearance</b>, <b>Global settings</b>); the switch <b>Simple | Advanced</b> at the very top shows the essentials (target, operation, the four text fields, colours) or everything (also bar style, logo and image, ramp, triple tap, raw addresses). This manual is built into the plugin: at the very bottom of every action’s settings, unfold <b>Help: how it works</b>. Without a label of your own, keys show the <b>channel name from the console</b> (inputs, FX returns, aux, matrices, mute groups) when the live data is connected; the name follows changes on the console. A <b>yellow dot</b> on a key means: no connection to the SQ. “Set IP” on a key means: no IP address entered yet. The plugin language is English by default; choose German under <i>Global settings → Language</i>.</p>
+<div class="note">Two connections are used: <b>MIDI over TCP (port 51325)</b> for all control, and the console’s <b>native network protocol (port 51326)</b> for live feedback (scene changes and names, FX parameters, signal level). If port 51326 is not reachable, everything else keeps working. The SQ accepts only <b>one</b> MIDI connection at a time – close other MIDI clients (for example a second computer running a MIDI tool) if the test fails.</div>
+
+<h2 id="en-mute">2. Mute</h2>
+<p>Mutes, unmutes or toggles an input, group, FX return, LR, aux, FX send, matrix, DCA or mute group. The key shows the live state (MUTE / ON; for mute groups ON = active / OFF).</p>
+<table><tr><th>Setting</th><th>Meaning</th></tr>
+<tr><td>Type / Channel</td><td>What to mute: choose the type, then the channel from a <b>list with the names from the console</b> (“3 – Vocals”; without a name “Ip 3”).</td></tr>
+<tr><td>Mode</td><td>Toggle, mute only, unmute only.</td></tr>
+<tr><td>Colours</td><td>Separate colours for “active” and “muted”.</td></tr></table>
+
+<h2 id="en-scene">3. Scene</h2>
+<p>Recalls a scene on the console.</p>
+<ul>
+<li><b>One scene:</b> enter the scene number (1–300).</li>
+<li><b>List:</b> step through a list on every press – <code>1,2,3</code>, ranges <code>1-4,8</code>, or sequences <code>1-2-1</code>. Order: loop, back and forth, backwards. At the end: stop or wrap around.</li>
+<li><b>Next / previous:</b> relative steps from the last known scene.</li>
+</ul>
+<p>Scene names are read from the console automatically (native protocol, port 51326); without that connection only the number is shown. Scenes changed on the console are shown on the key.</p>
+
+<h2 id="en-softkey">4. SoftKey</h2>
+<p>Presses one of the 16 SoftKeys. The SQ-5 has 8 hardware keys; SoftKeys 9–16 have no key but can be configured in SQ MixPad and work over MIDI. Optionally the key remembers an on/off state (a <b>local</b> marker – the SQ does not report SoftKey states).</p>
+<div class="note warn">A SoftKey does whatever it is assigned to on the console. Check the assignment before using it live.</div>
+
+<h2 id="en-fader">5. Fader / Level / Pan</h2>
+<p>Changes levels (input → LR, sends to aux / FX / matrix, group and FX-return sends, masters, DCA) or pan / balance. Choose the <b>Target</b> first, then the <b>Channel</b> from the list (with console names); “Input → Aux” and similar also need the <b>Destination</b> (aux / FX / matrix) from a list.</p>
+<h3>Operation</h3>
+<ul>
+<li><b>Gestures:</b> tap = up, double tap = down (by the configured step in dB; pan in %), long press = <b>toggle mute</b> (default), off (−∞), 0&nbsp;dB, pan centre, a continuous <b>ramp</b> while held, or nothing (sends have no mute). Optional triple tap (makes double tap react slightly later).</li>
+<li><b>Fixed step:</b> every press changes the value by a fixed amount, e.g. <code>+3</code> or <code>-3</code>.</li>
+<li><b>Start from −∞</b> (group <i>Advanced</i>, together with ramp and triple tap): from −∞ the first press jumps to this level (default −40 dB), then steps are relative.</li>
+<li><b>Fader Law</b> (Global settings) must match the console (Linear Taper = factory setting, or Audio Taper).</li>
+</ul>
+<h3>Display</h3>
+<ul>
+<li><b>Bar shows:</b> <i>Signal level (meter)</i> (default) – the bar is the live level and a white tick marks the fader position – or <i>Fader position</i>. Meter works for inputs 1–48, the main LR, Aux 1–10, FX sends 1–4, matrices 1–3 and FX returns 1–4 (these show the level of the matching FX send); other targets (groups, DCA) show the fader position.</li>
+<li><b>Bar style</b> (meter only): <b>LED chain</b> (default; green → orange from about −20 dB → red from about −6 dB) or continuous.</li>
+<li><b>Bar:</b> vertical, bottom to top (default), horizontal or <b>no bar</b>.</li>
+</ul>
+
+<h2 id="en-fx">6. FX parameter</h2>
+<p>Changes effect parameters of the eight FX slots live and shows the value. Choose <b>FX slot</b> (1–8) and <b>FX parameter</b>.</p>
+<ul>
+<li>Key: tap = step up, double tap = step down; switches change position with a tap.</li>
+<li>Dial: turn = change, turn while pushed = coarse step; switches: right = second, left = first position.</li>
+<li><b>Step:</b> in % of the parameter range. Delay times go by 1&nbsp;ms per click (10&nbsp;ms pushed or per key tap) by default.</li>
+</ul>
+<div class="note warn">The plugin cannot detect which effect is loaded in a slot. The parameter list only applies if the slot actually holds that effect (tested: reverb SMR Live, chorus, stereo tap delay, ADT doubler, multiband compressor, subharmonic). Needs the native connection (port 51326).</div>
+
+<h3>FX focus (several parameters on one dial)</h3><p>In the <i>FX parameter</i> action set the dial <b>Push</b> to <b>switch row</b>. In the text fields choose the type <b>FX parameter</b> and pick slot and parameter for each field. Pushing jumps to the next row, turning changes the marked one; after a few seconds the focus returns to the main parameter.</p>
+<h2 id="en-preamp">6b. Channel preamp</h2>
+<p>Controls the preamp of an input channel live (native protocol, port 51326): choose <b>Channel</b> (from the list with console names) and <b>Function</b>.</p>
+<ul>
+<li><b>Gain</b> (5–60&nbsp;dB) and <b>Trim</b> (±24&nbsp;dB): key tap = step up, double tap = step down; dial = turn (turn while pushed = coarse step). The <b>Step</b> field sets the size in dB.</li>
+<li><b>Polarity</b> and <b>Pad</b>: a tap toggles (dial: push). The pad state is only known after its first change; until then the key shows “–”.</li>
+<li><b>48V phantom power:</b> only a <b>long press</b> (0.6&nbsp;s) switches it; a short tap does nothing. If the state is unknown, OFF is sent first. Make sure no ribbon microphones are connected before switching on.</li>
+</ul><p><b>MIDI only:</b> with “Live data: Off” or when the firmware is locked, only MIDI functions are offered: options that need live data (signal level/meter, channel parameter, knob display, direct player and FX tempo reading, “bar shows signal level”) disappear from the lists, and the preamp, dynamics and FX parameter actions show a hint instead of settings. Mute, fader, pan, scenes, SoftKeys and tap tempo work as usual.</p><p><b>Firmware check:</b> by default the internal protocol is only used with the exactly tested firmware (SQ5, 1.6.3 and 1.6.4). For another version of the same series (e.g. 1.6.1 or 1.6.5) the status line says so; under <i>Global settings → Firmware check</i> you can allow all 1.6.x versions at your own risk. Other series (1.5, 1.7 …) always stay locked.</p><p><b>Player check:</b> before every player command the plugin checks the player state: playback commands are only sent when the console reports a selected track (USB stick present) and no recording is running; recording is not started during playback; Stop always works. Otherwise the key shows the warning symbol and the reason is in the log.</p><p><b>Safety (firmware lock):</b> the console’s internal network protocol is undocumented and very sensitive; a wrong byte can put the console into a state that only a factory reset solves, and the handshake can change between firmware versions. The plugin therefore uses it <b>only with tested firmware (SQ 1.6.x)</b>: the firmware version is checked in the very first handshake step. With any other firmware the plugin stops using the internal protocol completely (no live data, no meters, no names, no preamp, dynamics, PEQ, FX or player) and works with <b>MIDI only</b>; the settings show a hint. Mute, fader, pan, scenes and SoftKeys (MIDI) are not affected.</p><ul><p><b>Log:</b> under “Log” in the global settings, “Detailed” also writes keys, dials and the commands sent to the console to the plugin log (folder <code>logs/</code> in the plugin folder). Use it when something does not work and send the file <code>com.sqcontrol.mixer.0.log</code>.</p>
+<li>The key uses the channel colour from the console, like the other keys. Values changed on the console or in MixPad appear live.</li>
+</ul>
+<h2 id="en-dynamics">6c. Channel dynamics</h2>
+<p>Controls the gate and compressor of an input channel live (native protocol, port 51326): choose <b>Channel</b> and <b>Function</b> – gate on/off, gate threshold, gate depth, compressor on/off, compressor threshold, compressor gain, <b>compressor ratio</b> (1:1 … ∞, one step per tap), <b>attack</b> (0.03–300&nbsp;ms) and <b>release</b> (50&nbsp;ms–2&nbsp;s) (step in % of the time), <b>soft knee</b>, <b>detector RMS/peak</b>, high-pass (HPF) on/off and HPF frequency (step in % of the frequency, 20&nbsp;Hz–2&nbsp;kHz), PEQ on/off and for each of the four PEQ bands (LF, LM, HM, HF) gain (±15&nbsp;dB) and frequency (step in % of the frequency).</p>
+<ul>
+<li>Key: on/off functions toggle with a tap; values: tap = step up, double tap = step down (<b>Step</b> in dB).</li>
+<li>Dial: turn = change (turn while pushed = coarse step); on/off: push toggles, turn right = on, left = off.</li>
+<li><b>Level and reduction display:</b> while you set <b>threshold</b>, <b>depth</b> (gate) or <b>gain</b> (compressor), the key and the dial show two vertical meters like MixPad: left the gain reduction (0 at the top, growing downwards, red), right the input level as an LED chain with a tick at the threshold; the reduction is also written as text (“GR −3.5”, orange while it is working). The values “Input: level”, “Gate: reduction” and “Compressor: reduction” are also available as channel parameter in text fields and infobar pages. They need live data (not available in MIDI-only mode). A <b>long press</b> of the key (dial: push or tap) switches the gate or compressor on/off. <b>Threshold marks:</b> a white line marks 0&nbsp;dB (nominal level, about 70&nbsp;% of the LED chain) and the threshold is shown in a colour line (compressor yellow, gate cyan). While you change the threshold (also from a focus row “Comp”/“Gate” on any dial, shown on its vertical LED bar) the line gets thicker and the value is shown in dB next to it for 1.5&nbsp;seconds.</li>
+<li>The gate sidechain filter type (HPF/BPF/LPF), the sidechain source and the PEQ shelf/bell shape are not available yet. The key uses the channel colour from the console.</li>
+</ul>
+<h3>PEQ (equaliser)</h3><p>Channel dynamics offers gain, frequency and <b>Q</b> for each band (LF, LM, HM, HF). The function <b>PEQ: curve</b> shows the EQ curve of the channel with the chosen band highlighted. Dial: turn = change the value, press <b>or a short tap on the display</b> = next value (also in a Dial Stack; a long tap selects the next band) (gain → frequency → Q → next band; after HF comes the <b>HPF</b>: frequency, then on/off; setting “EQ curve: Q” can skip Q), press and turn = choose band. Key: tap / double tap = value up / down, long press = next value. Every text field can also show a small <b>EQ curve</b> picture. <b>RTA:</b> in the function <b>PEQ: curve</b> the setting <i>RTA (spectrum)</i> shows the real-time analyser of the console as 31 third-octave bars (20&nbsp;Hz–20&nbsp;kHz) behind the curve, on key and dial, refreshed about ten times a second (average). The plugin sets the RTA source of the console to the channel of the EQ view automatically (the same command MixPad sends), so you always see the spectrum of the channel you are editing; the RTA setting on the console follows. Off by default; needs live data.</p>
+<h2 id="en-tempo">7. Tap Tempo</h2>
+<p>Sends tap-tempo SoftKey presses at a fixed tempo (BPM or ms), or measures your own tapping on the key. On the console, the SoftKey must be assigned to <i>Global Tap Tempo</i>.</p>
+<p><b>Read tempo from console:</b> choose an FX slot (1–8) and <i>Delay left/right</i>; the key then shows the delay time of the stereo tap delay in that slot as tempo (BPM or ms, live, also when you tap on the console). The slot must hold a stereo tap delay that follows the tempo. Needs the native connection.</p>
+
+<h2 id="en-player">8. Player (USB)</h2>
+<p><b>Default (no setup needed):</b> a new Player key controls the stereo player <i>directly</i> over the live connection: tap = play/pause, double tap = next track, long press = stop. Other functions (previous, record, stop recording, stereo ⇄ multitrack) can be chosen per gesture. The SoftKey way (below) is optional: tick <i>Show more options</i> to enter SoftKey numbers.</p>
+<p>Controls the SQ Drive player through SoftKeys: play/pause, next, previous, stop – each with short, long and double press. On the console assign the SoftKeys under <i>Setup → Surface → Soft Controls</i> to “Stereo Play” functions and enter the same SoftKey numbers on the Player page. Without numbers or connection the key shows the warning symbol.</p>
+<p><b>Direct control (no SoftKey):</b> under “Control via” choose <i>Stereo player / recorder</i> or <i>Multitrack player / recorder</i>. The keys then also offer <i>Start recording</i> and <i>Stop recording</i> and work over the live connection (port 51326), like SQ MixPad (Utility → SQ Drive). With <i>Follows the switch key</i> one key with the function <i>USB mode</i> switches all such keys between stereo and multitrack; the keys show the current target (after a plugin restart: stereo). With stereo as the target the key shows “PLAY” while the console plays and “REC” while it records (the console reports this only while playing or recording; pause and multitrack are not reported).</p>
+
+<h2 id="en-info">9. Info (Neo infobar)</h2>
+<p>For the Stream Deck Neo’s infobar: up to 5 pages (connection, level, pan, signal level with LED chain, mute, last scene). Pages can switch automatically or by touch; optionally two displays side by side (set separately for pages 1+2 and 3+4). Pages set to “Off” are skipped. Page type <b>Channel parameter</b> shows an input’s gain, trim, polarity, pad, 48V, gate, compressor or HPF. <b>Default duration of all pages</b> is the default time; each page has its own field <b>Duration of page n</b> directly below its type, in seconds (e.g. page 1: 10&nbsp;s, page 2: 5&nbsp;s). With two displays side by side, the duration of the first (left) page of the pair counts; if none is set there, that of the second.</p>
+
+<h2 id="en-dial">10. Stream Deck + dials</h2>
+<p><b>Fader / Level / Pan</b>, <b>Scene</b> and <b>FX parameter</b> can also be placed on a dial.</p>
+<table><tr><th>Action</th><th>Turn</th><th>Turn while pushed</th><th>Push / long push / tap display</th></tr>
+<tr><td>Fader</td><td>level or pan, step 1&nbsp;dB (pan 5&nbsp;%)</td><td>coarse step (5&nbsp;dB / 20&nbsp;%)</td><td>push = mute, long push = 0&nbsp;dB (pan centre), tap on the display = mute (defaults; configurable: mute, 0&nbsp;dB, off, nothing, <b>switch row</b>)</td></tr>
+<tr><td>Scene</td><td>preselect (list or ± step)</td><td>–</td><td>push or tap recalls; preselection expires after 8&nbsp;s</td></tr>
+<tr><td>FX parameter</td><td>change value</td><td>coarse step</td><td>switches toggle</td></tr></table>
+<p><b>Focus dial (Stream Deck +):</b> set <i>Push</i> to <b>switch row</b> (Fader and Channel dynamics). The focus always rests on the <b>main function</b> of the action (the fader target, or the function chosen at <i>Function</i>). Pushing moves to the next adjustable row of the display (level, pan or mini level of a target, channel parameter, knob); turning changes the marked row, a long push toggles its mute. After <i>Focus returns after</i> seconds (default 8) the focus goes back to the main function.</p>
+<p>The settings page only shows what fits the device: for a dial the group “Dials” (behaviour) and the dial lines in “Display fields”, for a key the key text fields. Several actions can share a dial (Dial Stack).</p>
+
+<h2 id="en-fields">11. Text fields &amp; signal level</h2>
+<p>In the group <b>Texts</b>, keys have up to four text fields (top, middle, middle 2, bottom), dials four lines. The channel of a “level / mute of a target” field is chosen from a list with console names. Each field can show:</p>
+<table><tr><th>Kind</th><th>Shows</th></tr>
+<tr><td>Automatic</td><td>the default look of the action</td></tr>
+<tr><td>Own text</td><td>any text you type</td></tr>
+<tr><td>Live value</td><td>the value the action shows (level, mute, scene …)</td></tr>
+<tr><td>Label / Connection / IP / Scene</td><td>action name, connection state, console IP, current scene – selectable as number + name, number only or name only</td></tr>
+<tr><td>Level of a target / Mute of a target</td><td>any other target, chosen per field</td></tr>
+<tr><td>Signal level (meter)</td><td>live level of an input (1–48), the main LR, Aux 1–10, FX send 1–4 or matrix 1–3</td></tr>
+<tr><td>Channel parameter</td><td>an input’s gain, trim, polarity, pad, 48V, gate, compressor or HPF value (e.g. “Gain 28 dB”, “HPF ON”); function and input are chosen per field</td></tr>
+<tr><td>Mini level (bar: level, reduction)</td><td>shows a small bar instead of text: input level or LR level as an LED chain, the level of a target (LR, input, Aux, FX send, matrix – choose target and channel) likewise, gate or compressor gain reduction as a red bar growing from the left (label of two letters, e.g. “IN”, “GR”). On the level LED chains a <b>white mark shows the fader position</b> (on the LED scale: fader 0&nbsp;dB = nominal level, about 70&nbsp;% of the chain; no mark while the position is unknown or for reduction bars). Needs live data. The knob list only offers values that fit a knob; level and reduction are only available here (and as numbers under “Channel parameter”). The lists in the settings are grouped (preamp, gate, compressor, high-pass, PEQ, level).</td></tr>
+<tr><td>Label (optional)</td><td>for knob, mini level, channel parameter, level, mute and pan: an own short label (up to 10 characters) instead of the automatic one (GA, CR, console name). Empty = automatic. Fields that belong to the chosen kind are indented.</td></tr>
+<tr><td>Knob (channel parameter, pan)</td><td>shows the value as a small knob with an arc instead of text (label of up to four letters, e.g. “GA”, “PAN”). To the left of the label the value is shown as a small number <b>without unit, max. 3 digits</b> (“-24”, “0.15”, “150”, “1.2k”; times in ms, frequencies in Hz, “k” = thousand). All knobs of a display line up in one column. While you change a value the number is shown larger on a dark background for 1.5 seconds. On narrow keys the line is shrunk a little, if it still does not fit the number is left out. Function “Pan (input)” shows the pan of an input. Switches stay text</td></tr></table>
+<div class="note warn"><b>Signal level is approximate.</b> The values come from the console’s undocumented meter stream and were not calibrated: the dB figures are estimates and can differ from SQ MixPad. FX returns 5–8 and groups are not supported yet (the text field then shows “Meter n/a”). Inputs show the level <i>before</i> the fader, the main LR <i>after</i> the fader; Aux and FX sends follow their send level, matrices measure <i>before</i> the matrix fader.</div>
+
+<h2 id="en-look">12. Appearance</h2>
+<ul>
+<li><b>Display</b> (keys only): coloured key with text, bar graph (label on top), or your own icon with the value as title. Dials do not have this choice; there <b>Bar</b> (horizontal, vertical, none) controls the value bar.</li>
+<li><b>Colour from the console</b> (default on Fader and Mute): the channel colour set on the console becomes the background (channels without a colour use the default colour of their type: input green, group blue, aux cyan, FX return / matrix magenta, DCA red, LR yellow). Text is <b>black or white automatically</b> depending on the brightness; a muted channel is dimmed. Alternatively use the console colour as the bar / key colour, or switch it off. Sends take the colour of the sending channel.</li>
+<li><b>Colours:</b> bar, text, live value, on / off – each action has sensible defaults per type.</li>
+<li><b>Logo / image:</b> a global logo for all keys or a file per key (PNG/JPG/SVG, max. 250&nbsp;KB), fitted or full screen with zoom. The picture is stored inside the settings.</li>
+<li><b>Background colour</b> of keys and dials.</li>
+<li><b>Turn while pushed:</b> instead of the coarse step the dial can change a <b>second value</b> of the same channel (setting <i>Turn while pushed</i>, e.g. turn = gain, push and turn = trim; on the fader also the pan of the target). Available on Fader, Channel dynamics and Preamp dials.</li>
+<li><b>Tapping the display steps through the rows:</b> on a dial with <i>Push = switch row</i> every <b>short tap on the display</b> moves the focus to the next row (like pushing) – also in the app’s <b>Dial Stack</b>, where the app keeps the push for switching the stack. The <b>long tap</b> (hold the display) does what tapping did before: mute, or Pre/Post for a send; <b>holding the dial</b> mutes the row (send: −∞).</li>
+<li><b>Sends of a channel:</b> in the dial fields choose the line type <i>Send of a channel (aux, FX send)</i>, then the <i>Send target</i> (aux 1–12 or FX send 1–4) and the input (also ★ Selected channel). Four such lines give four sends of one channel; with <i>Push = switch row</i> push steps to the next send, turning changes it, <b>hold</b> sets it to −∞ and back to the previous value. <b>Tap the display</b> to switch the send in focus between <b>Pre</b> and <b>Post</b> fader (aux sends; the row shows PRE/POST). Ready-made starter templates: <i>Sends: aux 1–4</i>, <i>aux 5–8</i>, <i>FX 1–4</i>. Needs MIDI (levels).</li>
+</ul>
+
+<h2 id="en-templates">12b. Templates</h2>
+<p>Save a key or dial you have configured as a <b>template</b> and load it onto other keys later. The card <b>Templates</b> is at the bottom of the settings of every action (above the help).</p>
+<ul>
+<li><b>Save:</b> type a name and press <i>Save</i>. All settings of the key (function, display fields, colours …) are stored. The same name replaces the template.</li>
+<li><b>Load:</b> choose a template and press <i>Load</i>. Only templates of the <b>same action</b> are listed (a Fader template does not appear on Channel dynamics). <i>Keep this key's channel/target</i> (default on) makes a template a pure style: channel, target and the title of the key stay, everything else comes from the template. Switch it off to take the channel over as well.</li>
+<li><b>Rename / Delete:</b> choose the template, type the new name and press <i>Rename</i>; <i>Delete</i> asks twice.</li>
+<li><b>Starter templates:</b> the list has a group <i>From the plugin</i> with ready-made ones for the action (channel strip, compressor, gate, EQ with RTA, preamp, FX). They lay themselves over the settings of the key (channel, colours and view stay) and take over the key's channel; they cannot be changed or deleted – load, adjust, save under your own name.</li>
+<li><b>Logo / image:</b> only saved with the template if <i>Include logo/image</i> is ticked (Advanced).</li>
+<li><b>Back up and transfer (Advanced):</b> <i>Export all</i> writes all templates of all actions as text into the field; copy it, paste it into the field on another computer and press <i>Import</i>. Templates with the same name are replaced.</li>
+</ul>
+<p>The templates are stored in the global settings and apply to all keys and devices; in addition the plugin keeps a copy in the file <code>vorlagen.json</code> in its folder and restores them from it if the app has lost them (e.g. after a reinstall). The list in the Stream Deck app (left) cannot hold your own entries – it comes from the plugin manifest – that is why templates are loaded in the settings of a key.</p>
+
+<h2 id="en-select">12c. Selected channel</h2>
+<p>Instead of one key per channel you set up <b>one set of keys and dials</b> that follow a selected channel – like “select channel” on the console.</p>
+<ul>
+<li><b>Action “Select channel”</b> (key or dial): <i>Select this channel</i> makes the channel the selected one (the key shows name, gain knob, pan knob, fader level and the signal level on the right in the console colour – on the selected channel the <b>name blinks</b> in red (or a colour that suits the background) and a “★” stands in front of the level, the background stays the console colour (setting <i>Marking</i> = permanent colour instead of blinking); <b>tap</b> selects, <b>hold</b> toggles the mute of the channel; setting <i>Display</i> = name and selection only gives the plain key); <i>Next</i> / <i>Previous channel</i> step through the channels; on a dial, turning steps through the channels.</li>
+<li><b>Follow:</b> in every channel list the first entry is <b>★ Selected channel</b> (Fader, channel dynamics, preamp, mute, and the channel fields of the text fields and focus rows). Everything set to it switches over immediately. The choice is remembered across restarts.</li>
+<li><b>Example:</b> put three or four “Select channel” keys on top (MacStudio, USB …) and below them EQ, compressor and gate on dials set to ★ Selected channel: tap a channel, the dials control that channel.</li>
+<li>Only inputs (1–48) can be selected.</li>
+</ul>
+<h2 id="en-limits">13. What is not possible</h2>
+<ul>
+<li>Preamp, gate, compressor, HPF, PEQ, FX parameters and the player are not part of the SQ MIDI protocol; the plugin uses the console’s internal protocol for them, only with tested firmware (see “Safety”).</li>
+<li>FX parameters work only through the native protocol, which Allen &amp; Heath has not documented; it was worked out by observing SQ MixPad on an SQ5 and may change with firmware updates. Controlling (mute, faders, SoftKeys) always uses MIDI.</li>
+<li>The console does not report SoftKey states.</li>
+<li>Only one MIDI connection to the SQ is possible at a time.</li>
+</ul>
+<div class="note"><b>Everything was developed for an SQ-5 with Stream Deck Neo and Stream Deck +;</b> feedback from real use is welcome.</div>
+
+<h2 id="en-trouble">14. Troubleshooting</h2>
+<table><tr><th>Symptom</th><th>What to check</th></tr>
+<tr><td>Yellow dot / “Set IP”</td><td>Press <i>Search network</i> or enter the SQ IP under Global settings and press Test connection. Same network? Another MIDI client connected? The test says if the console closes the connection because another MIDI program holds the only MIDI connection.</td></tr>
+<tr><td>Fader steps are wrong</td><td>Fader Law (Global settings) must equal <i>Utility → General → MIDI → NRPN Fader Law</i>.</td></tr>
+<tr><td>Scene names / FX / meter empty</td><td>Native connection (port 51326) not connected – test result shows “live data not connected”.</td></tr>
+<tr><td>Meter bar shows the fader instead</td><td>The target must be an input, the main LR, an Aux, an FX send or a matrix, and “Bar shows” must be <i>Signal level</i>.</td></tr>
+<tr><td>Logo not shown</td><td>File too large (max. 250&nbsp;KB) or unsupported type.</td></tr>
+<tr><td>Anything else</td><td>The plugin log is in <code>~/Library/Application Support/com.elgato.StreamDeck/Plugins/com.sqcontrol.mixer.sdPlugin/logs/</code>.</td></tr></table>
+<h2 id="en-legal">15. Legal notes &amp; privacy</h2>
+<ul>
+<li><b>Unofficial.</b> Not made, endorsed or supported by Allen &amp; Heath. “Allen &amp; Heath” and “SQ” are trademarks of their owner and are used only to state compatibility. No Allen &amp; Heath software, firmware or logos are included.</li>
+<li><b>MIDI control</b> follows the publicly available <i>SQ MIDI Protocol</i> (Issue 5).</li>
+<li><b>Live data</b> (scene names, FX parameters, signal level) uses the console’s undocumented network protocol, worked out by observing the traffic between SQ MixPad and the user’s own SQ5. It can change with any firmware update. It can be switched off: <i>Global settings → Live data → Off</i> – the plugin then uses MIDI only. The firmware version reported by the console is shown after “Test connection”.</li>
+<li><b>No warranty.</b> The plugin is provided “as is”, without liability. Test every assignment before live use – a wrong SoftKey, scene or fader move can affect a running show.</li>
+<li><b>Privacy.</b> The plugin talks only to the console in your local network (the IP address you enter). It sends nothing to the internet, has no analytics and no account. IP address, settings and logos are stored locally by the Stream Deck software.</li>
+</ul></div></div>
+  </div>
+  <script>
+  // Direktlink auf ein Kapitel der anderen Sprache (#en-… / #de-…) schaltet die Sprache passend um
+  (function(){var m=location.hash.match(/^#(de|en)-/);if(m&&document.documentElement.lang!==m[1]){var b=document.querySelector(".lang");if(b)setTimeout(function(){if(document.documentElement.lang!==m[1])b.click();location.hash=location.hash;},0);}})();
+  </script>
+
+</main>
+<footer>Mixer Control for SQ 0.73.9 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“ <span data-de>und</span><span data-en>and</span> „SQ“ <span data-de>sind Marken ihrer Inhaber</span><span data-en>are trademarks of their respective owners</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
+</body>
+</html>
