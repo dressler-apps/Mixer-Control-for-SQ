@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "❓ Frage stellen · Ask a question"
+    url: https://github.com/dressler-apps/Mixer-Control-for-SQ/discussions/new?category=q-a
+    about: "Fragen zur Bedienung · Questions about setup and use"
+  - name: "📖 Anleitung · Manual"
+    url: https://dressler-apps.github.io/Mixer-Control-for-SQ/
+    about: "Quick Guide und Anleitung · Quick guide and manual"
