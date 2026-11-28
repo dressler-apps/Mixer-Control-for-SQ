@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de" class="bilingual">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixer Control for SQ – Stream-Deck-Plugin für Allen &amp; Heath SQ</title>
+<meta name="description" content="Stream-Deck-Plugin für Allen & Heath SQ-5/6/7: Fader, Mutes, Szenen, Preamp, Dynamik, EQ und FX mit Live-Anzeigen.">
+<link rel="stylesheet" href="https://dressler-apps.github.io/assets/site.css">
+<script src="https://dressler-apps.github.io/assets/site.js" defer></script>
+<style>:root{--accent:#1f7fd0}@media (prefers-color-scheme:dark){:root{--accent:#4db0ff;--accent-ink:#06121f}}</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="https://dressler-apps.github.io/"><span class="dot"></span>dressler-apps <small>/ Mixer Control for SQ</small></a>
+  <nav>
+    <a href="#download">Download</a><a href="#quickguide">Quick Guide</a>
+    <a href="#anleitung"><span data-de>Anleitung</span><span data-en>Manual</span></a><a href="#neu"><span data-de>Was ist neu</span><span data-en>What's new</span></a>
+    <a href="#installation"><span data-de>Voraussetzungen</span><span data-en>Requirements</span></a>
+  </nav>
+  <button class="lang" type="button">English</button>
+</div></header>
+<main>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.73.9</p>
+      <h1>Mixer Control for SQ</h1>
+      <p class="lead"><span data-de>Das Allen &amp; Heath SQ direkt vom Stream Deck steuern – übers Netzwerk, ohne Zusatzsoftware: Fader, Mutes, Szenen, Preamp, Gate, Kompressor, EQ und FX, mit Live-Pegeln, Kanalnamen und Kanalfarben vom Pult.</span><span data-en>Control your Allen &amp; Heath SQ from Stream Deck over the network, no extra software: faders, mutes, scenes, preamp, gate, compressor, EQ and FX, with live meters, channel names and colours read from the console.</span></p>
+      <div id="download">
+        <a class="btn" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/releases/latest/download/Mixer-Control-for-SQ.streamDeckPlugin">⬇ <span data-de>Plugin herunterladen</span><span data-en>Download plugin</span></a>
+        <a class="btn ghost" href="https://github.com/dressler-apps/Mixer-Control-for-SQ/releases/latest/download/Mixer-Control-for-SQ-Paket.zip"><span data-de>Komplettpaket (ZIP)</span><span data-en>Full package (ZIP)</span></a>
+      </div>
+      <p class="muted" style="font-size:14px"><span data-de>Komplettpaket: Plugin, Anleitungen, Beispielprofile, Logos und Bilder.</span><span data-en>Full package: plugin, manuals, example profiles, logos and images.</span>
+        · <a href="https://github.com/dressler-apps/Mixer-Control-for-SQ/releases"><span data-de>Alle Versionen</span><span data-en>All versions</span></a></p>
+    </div>
+    <img class="shot" src="img/galerie/01-overview.jpg" alt="Mixer Control for SQ auf Stream Deck +">
+  </div>
+
+  <section><div class="grid"><div class="card"><h3><span data-de>Fader, Pan und Sends</span><span data-en>Faders, pan and sends</span></h3><p class="muted" style="margin:0"><span data-de>Mit Live-Pegelanzeige und Kanalfarben vom Pult.</span><span data-en>With live meters and channel colours from the console.</span></p></div><div class="card"><h3><span data-de>Mutes mit Rückmeldung</span><span data-en>Mutes with feedback</span></h3><p class="muted" style="margin:0"><span data-de>Kanäle, DCAs und Mute-Gruppen – der Status steht auf der Taste.</span><span data-en>Channels, DCAs and mute groups – status shown on the key.</span></p></div><div class="card"><h3><span data-de>Szenen</span><span data-en>Scenes</span></h3><p class="muted" style="margin:0"><span data-de>Abrufen, Listen durchschalten; die Szenennamen kommen vom Pult.</span><span data-en>Recall and step through lists; scene names come from the console.</span></p></div><div class="card"><h3><span data-de>Preamp, Dynamik, EQ</span><span data-en>Preamp, dynamics, EQ</span></h3><p class="muted" style="margin:0"><span data-de>Gain, Trim, 48V, Gate, Kompressor, HPF und 4-Band-PEQ mit Kurve und RTA.</span><span data-en>Gain, trim, 48V, gate, compressor, HPF and 4-band PEQ with curve and RTA.</span></p></div><div class="card"><h3><span data-de>Stream Deck + Regler</span><span data-en>Stream Deck + dials</span></h3><p class="muted" style="margin:0"><span data-de>Fokusmodus: mehrere Parameter eines Kanals auf einem Regler.</span><span data-en>Focus mode: several parameters of a channel on one dial.</span></p></div><div class="card"><h3><span data-de>FX, Tap Tempo, Player</span><span data-en>FX, tap tempo, player</span></h3><p class="muted" style="margin:0"><span data-de>FX-Parameter, SoftKeys und der USB-Player des SQ.</span><span data-en>FX parameters, SoftKeys and the SQ's USB player.</span></p></div></div></section>
+
+  <section id="quickguide">
+    <h2>Quick Guide</h2>
+    <ol class="steps"><li><b><span data-de>Installieren</span><span data-en>Install</span></b><span data-de><code>Mixer-Control-for-SQ.streamDeckPlugin</code> herunterladen und doppelklicken – die Stream-Deck-App installiert das Plugin.</span><span data-en>Download <code>Mixer-Control-for-SQ.streamDeckPlugin</code> and double-click it – the Stream Deck app installs the plugin.</span></li><li><b><span data-de>Aktion auf eine Taste ziehen</span><span data-en>Drag an action onto a key</span></b><span data-de>In den Einstellungen der Aktion ganz unten <b>Globale Einstellungen</b> aufklappen.</span><span data-en>In the action's settings, scroll down and open <b>Global settings</b>.</span></li><li><b><span data-de>Pult verbinden</span><span data-en>Connect the console</span></b><span data-de>IP-Adresse des SQ eintragen (am Pult: <i>Utility → Network</i>) oder „Netzwerk durchsuchen“, MIDI-Kanal prüfen, <b>Verbindung testen</b>.</span><span data-en>Enter the SQ's IP address (on the console: <i>Utility → Network</i>) or use “Search network”, check the MIDI channel, press <b>Test connection</b>.</span></li><li><b><span data-de>Fader Law angleichen</span><span data-en>Match the fader law</span></b><span data-de>Bei Pegel-Tasten die <b>Fader Law</b> wie am SQ einstellen (<i>Utility → General → MIDI</i>).</span><span data-en>On level keys, set the <b>Fader Law</b> to match the SQ (<i>Utility → General → MIDI</i>).</span></li><li><b><span data-de>Sprache</span><span data-en>Language</span></b><span data-de>Das Plugin startet auf Englisch – Deutsch unter <i>Global settings → Language</i>.</span><span data-en>The plugin starts in English – German is available under <i>Global settings → Language</i>.</span></li></ol>
+    <h3><span data-de>Kurzanleitung (6 Seiten)</span><span data-en>Quick guide (6 pages)</span></h3>
+    <div class="gallery" data-de><a href="img/quickguide/Kurzanleitung-DE-1.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-1.jpg" alt="Kurzanleitung Seite 1"></a><a href="img/quickguide/Kurzanleitung-DE-2.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-2.jpg" alt="Kurzanleitung Seite 2"></a><a href="img/quickguide/Kurzanleitung-DE-3.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-3.jpg" alt="Kurzanleitung Seite 3"></a><a href="img/quickguide/Kurzanleitung-DE-4.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-4.jpg" alt="Kurzanleitung Seite 4"></a><a href="img/quickguide/Kurzanleitung-DE-5.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-5.jpg" alt="Kurzanleitung Seite 5"></a><a href="img/quickguide/Kurzanleitung-DE-6.jpg"><img loading="lazy" src="img/quickguide/Kurzanleitung-DE-6.jpg" alt="Kurzanleitung Seite 6"></a></div>
+    <div class="gallery" data-en><a href="img/quickguide/Quick-Guide-EN-1.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-1.jpg" alt="Quick guide page 1"></a><a href="img/quickguide/Quick-Guide-EN-2.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-2.jpg" alt="Quick guide page 2"></a><a href="img/quickguide/Quick-Guide-EN-3.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-3.jpg" alt="Quick guide page 3"></a><a href="img/quickguide/Quick-Guide-EN-4.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-4.jpg" alt="Quick guide page 4"></a><a href="img/quickguide/Quick-Guide-EN-5.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-5.jpg" alt="Quick guide page 5"></a><a href="img/quickguide/Quick-Guide-EN-6.jpg"><img loading="lazy" src="img/quickguide/Quick-Guide-EN-6.jpg" alt="Quick guide page 6"></a></div>
+  </section>
+
+  <section id="anleitung">
+    <h2><span data-de>Anleitung</span><span data-en>Manual</span></h2>
+    <p><span data-de>Die komplette Anleitung steckt auch im Plugin: in den Einstellungen jeder Aktion ganz oben <b>Hilfe / Anleitung</b> aufklappen – sie springt direkt zum passenden Abschnitt.</span><span data-en>The full manual is also built into the plugin: open <b>Help / manual</b> at the top of any action's settings – it jumps to the matching section.</span></p>
+    <a class="btn" href="files/Mixer-Control-for-SQ-Bedienungsanleitung-DE.pdf">Bedienungsanleitung (PDF, DE)</a>
+    <a class="btn" href="files/Mixer-Control-for-SQ-Manual-EN.pdf">Manual (PDF, EN)</a>
+    <a class="btn ghost" href="files/Mixer-Control-for-SQ-Kurzanleitung-DE.pdf">Kurzanleitung (PDF)</a>
+    <a class="btn ghost" href="files/Mixer-Control-for-SQ-Quick-Guide-EN.pdf">Quick Guide (PDF)</a>
+    <h3><span data-de>Galerie</span><span data-en>Gallery</span></h3>
+    <div class="gallery"><img loading="lazy" src="img/galerie/01-overview.jpg" alt=""><img loading="lazy" src="img/galerie/02-focus-dials.jpg" alt=""><img loading="lazy" src="img/galerie/03-eq-rta.jpg" alt=""><img loading="lazy" src="img/galerie/04-preamp-dynamics.jpg" alt=""><img loading="lazy" src="img/galerie/05-sends-fx.jpg" alt=""><img loading="lazy" src="img/galerie/06-player-scenes.jpg" alt=""><img loading="lazy" src="img/galerie/07-neo-info-bar.jpg" alt=""><img loading="lazy" src="img/galerie/08-configure.jpg" alt=""></div>
+  </section>
+
+  <section id="neu">
+    <h2><span data-de>Was ist neu</span><span data-en>What's new</span></h2>
+    <div class="notes" data-de><h3>Version 0.73.9 – neu seit 0.49</h3>
+<p><b>Neu</b></p>
+<ul><li>Kanal-EQ: 4-Band-PEQ mit Gain, Frequenz und Q, HPF, EQ-Kurve auf Tasten und Reglern, Echtzeit-Analyzer (RTA) hinter der Kurve</li><li>Dynamik: Kompressor-Ratio, Attack, Release, Soft Knee; Gate-Attack, Hold, Release und Sidechain-Filter; Threshold-Markierung in der Pegelanzeige</li><li>Fokus-Regler (Stream Deck +): bis zu vier Zeilen pro Regler (z. B. Pegel, Gain, Kompressor, Pan); drehen = ändern, drücken oder antippen = Zeile wechseln</li><li>Aktion „Kanal wählen“: Tasten und Regler auf „Ausgewählter Kanal“ folgen sofort</li><li>Sends auf Reglern: Aux- und FX-Sends eines Kanals mit Pegel, Anzeige und PRE/POST</li><li>Drehregler zeigen ihren Wert als Zahl, Pegelanzeigen die Faderposition</li><li>Vorlagen: Tasten- und Regler-Einstellungen speichern und wiederverwenden, dazu Startvorlagen pro Aktion</li><li>Firmware 1.6.4 unterstützt; die Firmware-Prüfung schützt das Pult vor ungetesteten Versionen</li></ul>
+<p><b>Verbessert</b></p>
+<ul><li>Textfarbe passt sich der Kanalfarbe am Pult an</li><li>Statuszeile warnt, wenn das Pult eine Änderung ablehnt</li><li>Pegelanzeigen verbinden sich automatisch neu, wenn der Datenstrom abreißt</li><li>Weiße Aktions-Icons, neue Kurzanleitung und Bedienungsanleitung (DE/EN)</li></ul>
+<p><b>Behoben</b></p>
+<ul><li>USB-Player: Pause, Weiter und Zurück nach dem Abspielen</li><li>Position der Fadermarke in den Pegelanzeigen</li></ul></div>
+    <div class="notes" data-en><h3>Version 0.73.9 – what's new since 0.49</h3>
+<p><b>New</b></p>
+<ul><li>Channel EQ: 4-band PEQ with gain, frequency and Q, HPF, EQ curve on keys and dials, real-time analyzer (RTA) behind the curve</li><li>Dynamics: compressor ratio, attack, release, soft knee; gate attack, hold, release and sidechain filter; threshold marker on the level meter</li><li>Focus dials (Stream Deck +): up to four rows per dial (e.g. level, gain, compressor, pan); turn to edit, push or tap to switch rows</li><li>Select channel action: keys and dials set to "Selected channel" follow it instantly</li><li>Sends on dials: aux and FX sends of a channel with level, meter and PRE/POST</li><li>Knobs show their value as a number, level meters show the fader position</li><li>Templates: save and reuse key/dial setups, plus starter templates per action</li><li>Firmware 1.6.4 supported; firmware check protects the console from untested versions</li></ul>
+<p><b>Improved</b></p>
+<ul><li>Text color adapts to the console's channel color</li><li>Status line warns if the console rejects a change</li><li>Meters reconnect automatically if the meter stream stops</li><li>White action icons, new quick guide and manual (EN/DE)</li></ul>
+<p><b>Fixed</b></p>
+<ul><li>USB player: pause, next and previous after play</li><li>Fader marker position in level meters</li></ul></div>
+  </section>
+
+  <section id="installation">
+    <h2><span data-de>Voraussetzungen</span><span data-en>Requirements</span></h2>
+    <div class="grid">
+      <div class="card"><ul style="margin:0;padding-left:20px">
+        <li><span data-de>Allen &amp; Heath SQ-5, SQ-6 oder SQ-7 (getestet mit SQ-5), Firmware 1.6.x</span><span data-en>Allen &amp; Heath SQ-5, SQ-6 or SQ-7 (tested on SQ-5), firmware 1.6.x</span></li>
+        <li><span data-de>Mac oder PC im selben Netzwerk wie das Pult</span><span data-en>Mac or PC in the same network as the console</span></li>
+        <li><span data-de>Stream-Deck-Software 7.6 oder neuer (macOS 12+ / Windows 10+)</span><span data-en>Stream Deck software 7.6 or later (macOS 12+ / Windows 10+)</span></li>
+      </ul></div>
+      <div class="card"><p class="muted" style="margin:0"><span data-de>Inoffizielles Plugin, nicht von Allen &amp; Heath. Es spricht nur mit dem Pult im lokalen Netz und sendet nichts ins Internet. Live-Daten (Szenennamen, FX, Pegel) nutzen das undokumentierte Pult-Protokoll und lassen sich abschalten. Ohne Gewähr – jede Belegung vor dem Live-Einsatz testen.</span><span data-en>Unofficial plugin, not affiliated with Allen &amp; Heath. It only talks to the console in your local network and sends nothing to the internet. Live data (scene names, FX, levels) uses the console's undocumented protocol and can be switched off. No warranty – test every assignment before live use.</span></p></div>
+    </div>
+  </section>
+</main>
+<footer>Mixer Control for SQ 0.73.9 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“ <span data-de>und</span><span data-en>and</span> „SQ“ <span data-de>sind Marken ihrer Inhaber</span><span data-en>are trademarks of their respective owners</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
+</body>
+</html>
