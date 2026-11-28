@@ -14,6 +14,7 @@
 .doc aside a{display:block;color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:7px}
 .doc aside a:hover{background:var(--soft);color:var(--accent)}
 .doc aside .pdf{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+html:not([lang=en]) .doc aside a[data-en],html[lang=en] .doc aside a[data-de]{display:none}
 @media (max-width:860px){.doc{grid-template-columns:1fr}.doc aside{position:static;max-height:none}}
 .manual{min-width:0}
 .manual h2{scroll-margin-top:72px}
