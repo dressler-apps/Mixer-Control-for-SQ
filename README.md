@@ -15,3 +15,5 @@ Voraussetzungen · *Requirements*: SQ-5/6/7 mit Firmware 1.6.x, Stream-Deck-Soft
 
 ---
 Inoffiziell, nicht von Allen & Heath · *Unofficial, not affiliated with Allen & Heath.* „Allen & Heath“ und „SQ“ sind Marken ihrer Inhaber. Kostenlos, ohne Gewähr · *Free, no warranty.*
+
+Lizenzen der mitgelieferten Fremdbestandteile · *Third-party licences*: [THIRD-PARTY-LICENSES.txt](THIRD-PARTY-LICENSES.txt)
