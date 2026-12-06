@@ -20,7 +20,7 @@
 
   <div class="hero">
     <div>
-      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.75.1</p>
+      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.75.3</p>
       <h1>Mixer Control for SQ</h1>
       <p class="lead"><span data-de>Plugin für das Elgato Stream Deck, mit dem du das digitale Mischpult Allen &amp; Heath SQ übers Netzwerk steuerst – ohne Zusatzsoftware: Fader, Mutes, Szenen, Preamp, Gate, Kompressor, EQ und Effekte, mit Live-Pegeln, Kanalnamen und Kanalfarben vom Pult.</span><span data-en>Elgato Stream Deck plugin to control the Allen &amp; Heath SQ digital mixer over the network – no extra software: faders, mutes, scenes, preamp, gate, compressor, EQ and effects, with live meters, channel names and colours read from the console.</span></p>
       <div id="download">
@@ -56,7 +56,9 @@
 
   <section id="neu">
     <h2><span data-de>Was ist neu</span><span data-en>What's new</span></h2>
-    <div class="notes" data-de><h3>Mixer Control for SQ 0.75.1</h3>
+    <div class="notes" data-de><h3>Mixer Control for SQ 0.75.3</h3>
+<ul><li>Behoben: Nach dem Start des Plugins konnte der Zustand des Pults gelegentlich fehlen, sodass Fader und Mute nicht reagierten, obwohl Pegel angezeigt wurden. Das Plugin erkennt das jetzt nach 5 Sekunden und meldet sich selbstständig neu am Pult an.</li><li>Das ausführliche Protokoll (Einstellungen &gt; Protokoll) hält jetzt auch das Ziel jedes Fader-Schritts fest, das hilft bei der Fehlersuche.</li></ul>
+<h3>Mixer Control for SQ 0.75.1</h3>
 <ul><li>Am Pult selbst gesetzte Kanalfarben werden jetzt angezeigt. Vorher wurden nur Farben aus SQ MixPad übernommen, Änderungen am Pult fehlten oder kamen erst spät an.</li><li>Die Meter für Aux, Matrix und FX-Sends richten sich jetzt nach der Gruppen-/Aux-Einstellung des Pults und funktionieren damit auch bei anderen Bus-Konfigurationen. Aux- und Matrix-Meter zeigen den Pegel nach dem Fader, wie SQ MixPad.</li><li>Pre/Post lässt sich jetzt auch bei FX-Sends umschalten (Display bei einer Send-Zeile im Fokus antippen); die Anzeige PRE/POST gibt es dort ebenfalls.</li></ul>
 <p><b>Beruht auf Messungen an einem SQ-5 mit Firmware 1.6.4. Die Farbkorrektur ist am echten Pult bestätigt; Meter und Pre/Post der FX-Sends sind dort noch nicht geprüft.</b></p>
 <h3>Mixer Control for SQ 0.75.0</h3>
@@ -82,7 +84,9 @@
 <ul><li>Textfarbe passt sich der Kanalfarbe am Pult an</li><li>Statuszeile warnt, wenn das Pult eine Änderung ablehnt</li><li>Pegelanzeigen verbinden sich automatisch neu, wenn der Datenstrom abreißt</li><li>Weiße Aktions-Icons, neue Kurzanleitung und Bedienungsanleitung (DE/EN)</li></ul>
 <p><b>Behoben</b></p>
 <ul><li>USB-Player: Pause, Weiter und Zurück nach dem Abspielen</li><li>Position der Fadermarke in den Pegelanzeigen</li></ul></div>
-    <div class="notes" data-en><h3>Mixer Control for SQ 0.75.1</h3>
+    <div class="notes" data-en><h3>Mixer Control for SQ 0.75.3</h3>
+<ul><li>Fixed: after a plugin start, the console state could occasionally be missing, so faders and mutes did not respond even though levels were shown. The plugin now notices this after 5 seconds and reconnects to the console by itself.</li><li>The detailed log (Settings &gt; Log) now also records the target of each fader step, which helps with troubleshooting.</li></ul>
+<h3>Mixer Control for SQ 0.75.1</h3>
 <ul><li>Channel colors set on the console itself are now shown. Before, only colors set in SQ MixPad were picked up, so changes made at the console were missing or appeared late.</li><li>Aux, matrix and FX send meters now follow the console's group/aux setup, so they also work with other bus configurations. Aux and matrix meters show the level after the fader, like SQ MixPad.</li><li>Pre/Post can now also be switched for FX sends (tap the display on a send row in focus mode), and the PRE/POST indicator is shown for them too.</li></ul>
 <p><b>Based on measurements on one SQ-5 with firmware 1.6.4. The color fix is confirmed on a real console; meters and FX send Pre/Post have not yet been checked there.</b></p>
 <h3>Mixer Control for SQ 0.75.0</h3>
@@ -134,6 +138,6 @@
   </section>
 
 </main>
-<footer>Mixer Control for SQ 0.75.1 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“, „SQ“, „Elgato“ <span data-de>und</span><span data-en>and</span> „Stream Deck“ <span data-de>sind Marken ihrer Inhaber; inoffizielles Plugin</span><span data-en>are trademarks of their respective owners; unofficial plugin</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
+<footer>Mixer Control for SQ 0.75.3 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“, „SQ“, „Elgato“ <span data-de>und</span><span data-en>and</span> „Stream Deck“ <span data-de>sind Marken ihrer Inhaber; inoffizielles Plugin</span><span data-en>are trademarks of their respective owners; unofficial plugin</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
 </body>
 </html>
