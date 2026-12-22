@@ -20,7 +20,7 @@
 
   <div class="hero">
     <div>
-      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.75.3</p>
+      <p class="eyebrow">Stream Deck · macOS · Windows · Version 0.75.4</p>
       <h1>Mixer Control for SQ</h1>
       <p class="lead"><span data-de>Plugin für das Elgato Stream Deck, mit dem du das digitale Mischpult Allen &amp; Heath SQ übers Netzwerk steuerst – ohne Zusatzsoftware: Fader, Mutes, Szenen, Preamp, Gate, Kompressor, EQ und Effekte, mit Live-Pegeln, Kanalnamen und Kanalfarben vom Pult.</span><span data-en>Elgato Stream Deck plugin to control the Allen &amp; Heath SQ digital mixer over the network – no extra software: faders, mutes, scenes, preamp, gate, compressor, EQ and effects, with live meters, channel names and colours read from the console.</span></p>
       <div id="download">
@@ -56,7 +56,10 @@
 
   <section id="neu">
     <h2><span data-de>Was ist neu</span><span data-en>What's new</span></h2>
-    <div class="notes" data-de><h3>Mixer Control for SQ 0.75.3</h3>
+    <div class="notes" data-de><h3>Mixer Control for SQ 0.75.4</h3>
+<ul><li>Die Pult-Firmware 1.6.5 wird unterstützt.</li><li>Ausnahme: Der USB-Player ist auf 1.6.5 noch nicht geprüft und bleibt dort gesperrt, außer unter Globale Einstellungen › Firmware-Prüfung sind alle Versionen 1.6.x erlaubt (auf eigenes Risiko).</li><li>Das Plugin läuft jetzt mit Node.js 24.</li></ul>
+<p><b>Die Befehle wurden an einem SQ-5 mit Firmware 1.6.5 mit einem eigenen Messwerkzeug geprüft. Das Plugin selbst ist mit 1.6.5 noch nicht am Pult getestet; bei SoftKeys, Library, Kanalauswahl und PAFL wurde nur das Senden geprüft, nicht die Wirkung.</b></p>
+<h3>Mixer Control for SQ 0.75.3</h3>
 <ul><li>Behoben: Nach dem Start des Plugins konnte der Zustand des Pults gelegentlich fehlen, sodass Fader und Mute nicht reagierten, obwohl Pegel angezeigt wurden. Das Plugin erkennt das jetzt nach 5 Sekunden und meldet sich selbstständig neu am Pult an.</li><li>Das ausführliche Protokoll (Einstellungen &gt; Protokoll) hält jetzt auch das Ziel jedes Fader-Schritts fest, das hilft bei der Fehlersuche.</li></ul>
 <h3>Mixer Control for SQ 0.75.1</h3>
 <ul><li>Am Pult selbst gesetzte Kanalfarben werden jetzt angezeigt. Vorher wurden nur Farben aus SQ MixPad übernommen, Änderungen am Pult fehlten oder kamen erst spät an.</li><li>Die Meter für Aux, Matrix und FX-Sends richten sich jetzt nach der Gruppen-/Aux-Einstellung des Pults und funktionieren damit auch bei anderen Bus-Konfigurationen. Aux- und Matrix-Meter zeigen den Pegel nach dem Fader, wie SQ MixPad.</li><li>Pre/Post lässt sich jetzt auch bei FX-Sends umschalten (Display bei einer Send-Zeile im Fokus antippen); die Anzeige PRE/POST gibt es dort ebenfalls.</li></ul>
@@ -76,15 +79,11 @@
 <ul><li>Szenennamen werden nur gelesen, wenn die Szenenliste den bekannten Aufbau hat; sonst zeigen Szenen ihre Nummer.</li><li>Kanal-, Szenen- und Titelnamen mit Umlauten werden nicht mehr abgeschnitten.</li><li>Pegelanzeigen von Main LR, Aux, FX-Sends und Matrizen nur bei der getesteten Bus-Konfiguration (2 Gruppen / 10 Aux); sonst zeigt die Taste die Faderstellung. Eingangspegel sind nicht betroffen.</li></ul>
 <p><b>Lizenzen</b></p>
 <ul><li>Vollständige Lizenztexte der Fremdbestandteile in THIRD-PARTY-LICENSES.txt, verlinkt in der Anleitung.</li></ul>
-<p><b>Getestet an einem SQ-5 mit Firmware 1.6.3 und 1.6.4.</b></p>
-<h3>Version 0.73.9 – neu seit 0.49</h3>
-<p><b>Neu</b></p>
-<ul><li>Kanal-EQ: 4-Band-PEQ mit Gain, Frequenz und Q, HPF, EQ-Kurve auf Tasten und Reglern, Echtzeit-Analyzer (RTA) hinter der Kurve</li><li>Dynamik: Kompressor-Ratio, Attack, Release, Soft Knee; Gate-Attack, Hold, Release und Sidechain-Filter; Threshold-Markierung in der Pegelanzeige</li><li>Fokus-Regler (Stream Deck +): bis zu vier Zeilen pro Regler (z. B. Pegel, Gain, Kompressor, Pan); drehen = ändern, drücken oder antippen = Zeile wechseln</li><li>Aktion „Kanal wählen“: Tasten und Regler auf „Ausgewählter Kanal“ folgen sofort</li><li>Sends auf Reglern: Aux- und FX-Sends eines Kanals mit Pegel, Anzeige und PRE/POST</li><li>Drehregler zeigen ihren Wert als Zahl, Pegelanzeigen die Faderposition</li><li>Vorlagen: Tasten- und Regler-Einstellungen speichern und wiederverwenden, dazu Startvorlagen pro Aktion</li><li>Firmware 1.6.4 unterstützt; die Firmware-Prüfung schützt das Pult vor ungetesteten Versionen</li></ul>
-<p><b>Verbessert</b></p>
-<ul><li>Textfarbe passt sich der Kanalfarbe am Pult an</li><li>Statuszeile warnt, wenn das Pult eine Änderung ablehnt</li><li>Pegelanzeigen verbinden sich automatisch neu, wenn der Datenstrom abreißt</li><li>Weiße Aktions-Icons, neue Kurzanleitung und Bedienungsanleitung (DE/EN)</li></ul>
-<p><b>Behoben</b></p>
-<ul><li>USB-Player: Pause, Weiter und Zurück nach dem Abspielen</li><li>Position der Fadermarke in den Pegelanzeigen</li></ul></div>
-    <div class="notes" data-en><h3>Mixer Control for SQ 0.75.3</h3>
+<p><b>Getestet an einem SQ-5 mit Firmware 1.6.3 und 1.6.4.</b></p></div>
+    <div class="notes" data-en><h3>Mixer Control for SQ 0.75.4</h3>
+<ul><li>Console firmware 1.6.5 is supported.</li><li>Exception: the USB player has not been checked on 1.6.5 and stays locked there, unless all 1.6.x versions are allowed under Global settings › Firmware check (at your own risk).</li><li>The plugin now runs on Node.js 24.</li></ul>
+<p><b>The commands were checked on one SQ-5 with firmware 1.6.5 using a separate measuring tool. The plugin itself has not yet been tested on a console with 1.6.5; for SoftKeys, library, channel selection and PAFL only sending was checked, not the effect.</b></p>
+<h3>Mixer Control for SQ 0.75.3</h3>
 <ul><li>Fixed: after a plugin start, the console state could occasionally be missing, so faders and mutes did not respond even though levels were shown. The plugin now notices this after 5 seconds and reconnects to the console by itself.</li><li>The detailed log (Settings &gt; Log) now also records the target of each fader step, which helps with troubleshooting.</li></ul>
 <h3>Mixer Control for SQ 0.75.1</h3>
 <ul><li>Channel colors set on the console itself are now shown. Before, only colors set in SQ MixPad were picked up, so changes made at the console were missing or appeared late.</li><li>Aux, matrix and FX send meters now follow the console's group/aux setup, so they also work with other bus configurations. Aux and matrix meters show the level after the fader, like SQ MixPad.</li><li>Pre/Post can now also be switched for FX sends (tap the display on a send row in focus mode), and the PRE/POST indicator is shown for them too.</li></ul>
@@ -104,14 +103,7 @@
 <ul><li>Scene names are only read when the scene list has the known layout; otherwise scenes show their number.</li><li>Channel, scene and track names with umlauts are no longer cut off.</li><li>Meters of Main LR, aux, FX sends and matrices are only shown with the tested bus configuration (2 groups / 10 aux); otherwise the key shows the fader position. Input meters are not affected.</li></ul>
 <p><b>Licences</b></p>
 <ul><li>Full third-party licence texts in THIRD-PARTY-LICENSES.txt, linked in the manual.</li></ul>
-<p><b>Tested on one SQ-5 with firmware 1.6.3 and 1.6.4.</b></p>
-<h3>Version 0.73.9 – what's new since 0.49</h3>
-<p><b>New</b></p>
-<ul><li>Channel EQ: 4-band PEQ with gain, frequency and Q, HPF, EQ curve on keys and dials, real-time analyzer (RTA) behind the curve</li><li>Dynamics: compressor ratio, attack, release, soft knee; gate attack, hold, release and sidechain filter; threshold marker on the level meter</li><li>Focus dials (Stream Deck +): up to four rows per dial (e.g. level, gain, compressor, pan); turn to edit, push or tap to switch rows</li><li>Select channel action: keys and dials set to "Selected channel" follow it instantly</li><li>Sends on dials: aux and FX sends of a channel with level, meter and PRE/POST</li><li>Knobs show their value as a number, level meters show the fader position</li><li>Templates: save and reuse key/dial setups, plus starter templates per action</li><li>Firmware 1.6.4 supported; firmware check protects the console from untested versions</li></ul>
-<p><b>Improved</b></p>
-<ul><li>Text color adapts to the console's channel color</li><li>Status line warns if the console rejects a change</li><li>Meters reconnect automatically if the meter stream stops</li><li>White action icons, new quick guide and manual (EN/DE)</li></ul>
-<p><b>Fixed</b></p>
-<ul><li>USB player: pause, next and previous after play</li><li>Fader marker position in level meters</li></ul></div>
+<p><b>Tested on one SQ-5 with firmware 1.6.3 and 1.6.4.</b></p></div>
   </section>
 
   <section id="installation">
@@ -138,6 +130,6 @@
   </section>
 
 </main>
-<footer>Mixer Control for SQ 0.75.3 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“, „SQ“, „Elgato“ <span data-de>und</span><span data-en>and</span> „Stream Deck“ <span data-de>sind Marken ihrer Inhaber; inoffizielles Plugin</span><span data-en>are trademarks of their respective owners; unofficial plugin</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
+<footer>Mixer Control for SQ 0.75.4 · © 2026 dressler-apps · <span data-de>Kostenlos, ohne Gewähr</span><span data-en>Free, no warranty</span> · „Allen &amp; Heath“, „SQ“, „Elgato“ <span data-de>und</span><span data-en>and</span> „Stream Deck“ <span data-de>sind Marken ihrer Inhaber; inoffizielles Plugin</span><span data-en>are trademarks of their respective owners; unofficial plugin</span> · <a href="https://dressler-apps.github.io/"><span data-de>Weitere Programme</span><span data-en>More apps</span></a></footer>
 </body>
 </html>
